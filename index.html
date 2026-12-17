@@ -456,7 +456,7 @@ function recVals(c){
  const m=r?(+window._rv||7):(window._gm!=null&&window._gm!==''?+window._gm:((curT==='install'?c.wInst:c.wProd)??12));
  const ate=r?addD(st,m):(m>0?addM(st,m):''),sn=+window._sn||0;
  const v={cliente:c.name,modelo:c.model||'a fechadura digital contratada',prazo:String(m),ate:fd(ate),data:fd(st),sinal:sn?'Sinal pago: '+brl(sn)+'.':'Sem sinal pago até o momento.'};
- const rows=[['Cliente',c.name],['Endereço',c.addr],['Modelo',c.model],['Data',fd(st)]];
+ const rows=[['Cliente',c.name],...(c.doc&&c.doc.trim()?[['CPF / RG',c.doc.trim()]]:[]),['Endereço',c.addr],['Modelo',c.model],['Data',fd(st)]];
  if(r){rows.push(['Reserva até',fd(ate)]);if(sn)rows.push(['Sinal',brl(sn)])}else rows.push(m>0?['Validade',m+' meses (até '+fd(ate)+')']:['Garantia contratual','Não concedida (vale a garantia legal)']);
  if(c.obs)rows.push(['Observações',c.obs]);
  return{title:TT[curT],nr:String(c.id).slice(-6),emit:fd(today()),rows,body:fill(window._tx[curT]??getTx(curT),v),m,cli:c.name,kind:curT}}
@@ -477,6 +477,7 @@ function rec(id,t){
  const c=S.clients.find(x=>x.id==id);if(t){curT=t;window._gm=null}
  const d0=recVals(c),r=curT==='reserve',ed=window._tx[curT]??getTx(curT);
  modal(`<div class="row no" style="margin-bottom:10px">${Object.keys(TT).map(k=>`<button class="s ${k==curT?'':'g'}" onclick="rec(${id},'${k}')">${{install:'Instalação',product:'Produto',reserve:'Reserva'}[k]}</button>`).join('')}</div>
+<div class="no"><label>CPF ou RG do cliente (opcional)</label><input value="${esc(c.doc||'')}" placeholder="Ex.: 000.000.000-00 ou RG 0000000" oninput="const k=S.clients.find(x=>x.id==${id});k.doc=this.value;save();upd(${id})"></div>
  ${r?`<div class="row no"><div style="flex:1"><label>Validade da reserva (dias)</label><input type="number" value="${d0.m}" oninput="window._rv=this.value;upd(${id})"></div><div style="flex:1"><label>Sinal (R$)</label><input type="number" step="0.01" inputmode="decimal" value="${window._sn||''}" oninput="window._sn=this.value;upd(${id})"></div></div>`:`<div class="no"><label>Prazo da garantia (meses)</label><input type="number" value="${d0.m}" oninput="window._gm=this.value;upd(${id})"></div>`}
  <div class="no"><label>Texto do termo (editável). Os campos {cliente} {modelo} {prazo} {ate} {data} são preenchidos sozinhos.</label><textarea rows="9" oninput="window._tx[curT]=this.value;upd(${id})">${esc(ed)}</textarea>
  <div class="row" style="margin-bottom:10px"><button class="s g" onclick="saveTx()">Salvar como padrão</button><button class="s g" onclick="resetTx(${id})">Restaurar padrão</button></div></div>
