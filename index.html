@@ -161,9 +161,10 @@ function vAg(){
  ${blocksOn(selD).map(b=>blkHtml(b,1)).join('')}
  ${dayL.map(card).join('')||'<p class="mu">Nenhum serviço neste dia.</p>'}
  <div class="row" style="margin-top:6px"><button onclick="presetD=selD;editC()">+ Agendar neste dia</button><button class="g" onclick="editB()">🚫 Bloquear</button></div>
- <details class="dt" style="margin-top:14px" ${window._upO?'open':''} ontoggle="window._upO=this.open"><summary>📅 Próximos agendamentos (${up.length})</summary>${up.map(card).join('')||'<p class="mu">Nenhum serviço agendado.</p>'}</details>
+ <div class="sec" role="button" tabindex="0" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:14px" onclick="togUp(this)"><b>📅 Próximos agendamentos (${up.length})</b><span class="car" style="transition:transform .2s;transform:rotate(${window._upO?180:0}deg)">▾</span></div><div id="upl" style="display:${window._upO?'block':'none'}">${up.map(card).join('')||'<p class="mu">Nenhum serviço agendado.</p>'}</div>
  <div class="sec"><b>✅ Concluídos (${dn.length})</b></div>${dn.map(card).join('')||'<p class="mu">Nenhum serviço concluído ainda.</p>'}`;
 }
+function togUp(h){window._upO=!window._upO;const l=document.getElementById('upl');l.style.display=window._upO?'block':'none';h.querySelector('.car').style.transform='rotate('+(window._upO?180:0)+'deg)'}
 function extra(c){const b=bat(c);return `<div class="mu" style="margin-top:6px">✅ ${fd(c.installDate)}${c.valor?' · '+brl(c.valor):''}<br>🛡 Instalação ${wEnd(c,'wInst')?'até '+fd(wEnd(c,'wInst')):'sem garantia'} · Produto ${wEnd(c,'wProd')?'até '+fd(wEnd(c,'wProd')):'sem garantia'}${b?`<br>🔋 Trocar pilhas em ${fd(b)}${c.remindedAt?' (avisado)':''}`:''}</div>`}
 function card(c){
  const tg=c.status==='feito'?'<span class="tag ok">Instalado</span>':`<span class="tag ac">${fd(c.date)} ${esc(c.time)}</span>`;
