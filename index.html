@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Center Digitais</title>
+<meta name="claude:search" content="Aplicativo de gestão com painel de indicadores, calendário e orçamentos em PDF para instalador de fechaduras digitais: agenda de clientes com endereço, modelo e foto da porta, comprovantes de garantia e reserva em PDF, rota pelo Waze, confirmação do agendamento com convite para a agenda do cliente, controle de estoque e lembretes de troca de pilhas por WhatsApp. Visual claro com a logo e as cores amarelo e preto da Center Digitais, estilo painel de celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="application-name" content="Center Digitais">
+<meta name="apple-mobile-web-app-title" content="Center Digitais">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0a1226">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+:root{--bg:#f5f4ef;--card:#ffffff;--tx:#141414;--mu:#77746a;--ac:#2f6bff;--ac2:#00a6ff;--acd:#1f55d6;--bd:#e7e4da;--ok:#10b36b;--wr:#ff7a1a;--sh:0 8px 24px #1a2b5a14;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--card:#181818;--tx:#f3f1ea;--mu:#9a968a;--bd:#2a2a27;--acd:#7aa5ff;--sh:0 8px 24px #0008}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--card:#181818;--tx:#f3f1ea;--mu:#9a968a;--bd:#2a2a27;--acd:#7aa5ff;--sh:0 8px 24px #0008}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:96px}
+header{position:relative;overflow:hidden;margin:0 0 6px;padding:16px 18px 20px;background:radial-gradient(circle at 85% 10%,#00d4ff55,transparent 45%),radial-gradient(circle at 0% 100%,#7a3cff55,transparent 50%),linear-gradient(135deg,#0a1226,#12214a 60%,#0b3a8a);color:#fff;border-radius:0 0 28px 28px;border-bottom:3px solid #ffc20e}
+header:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000,transparent 90%)}
+.hero{position:relative;display:flex;align-items:center;gap:12px;max-width:720px;margin:auto}
+.logo{height:62px;width:auto;display:block;background:#fff;border-radius:16px;padding:5px 12px;box-shadow:0 6px 18px #0005}
+.hero b{font-size:16px;color:#fff}.hero p{margin:0;color:#a9bbe0;font-size:11.5px;line-height:1.3;white-space:nowrap}
+.st{margin-left:auto;font-size:12px;padding:6px 11px;border-radius:99px;background:#ffffff1f;color:#fff;white-space:nowrap;font-weight:600}.st:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2dff9b;margin-right:6px;box-shadow:0 0 8px #2dff9b}
+main{padding:8px 16px;max-width:720px;margin:auto;position:relative}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:12px 0;box-shadow:var(--sh);position:relative;overflow:hidden}
+.card.cc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--ac),var(--ac2))}
+.card.cc.fin:before{background:var(--ok)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.mu{color:var(--mu);font-size:13px}.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bd);font-weight:600}
+.tag.ok{background:#10b36b22;color:var(--ok)}.tag.wr{background:#ff7a1a22;color:var(--wr)}.tag.ac{background:#2f6bff22;color:var(--acd)}
+.av{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));flex:none}
+.ct{display:flex;gap:12px;align-items:center;margin-bottom:6px}.ct>div:nth-child(2){flex:1;min-width:0}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:9px 14px;background:linear-gradient(135deg,var(--ac),#5b8cff);color:#fff;cursor:pointer;box-shadow:0 4px 14px #2f6bff55;transition:transform .12s}
+button:active{transform:scale(.96)}
+button.g{background:var(--bd);color:var(--tx);box-shadow:none}button.s{padding:6px 11px;font-size:13px}button.d{background:#e5393522;color:#e53935;box-shadow:none}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);margin:3px 0 9px;outline:0}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #2f6bff55}
+label{font-size:12px;color:var(--mu);font-weight:600}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 4px}.sec b{font-size:17px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;display:flex;background:#111111ee;backdrop-filter:blur(14px);border:1px solid #ffffff1a;border-radius:22px;padding:6px;z-index:5;box-shadow:0 12px 30px #0006}
+nav button{flex:1;background:none;box-shadow:none;color:#a8a59a;font-size:10.5px;padding:7px 0;border-radius:16px;min-width:0}
+nav button.on{background:linear-gradient(135deg,var(--ac),#00a6ff);color:#fff;box-shadow:0 4px 14px #2f6bff66}
+nav button b{display:block;font-size:19px;font-weight:400}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 6px;text-align:center;box-shadow:var(--sh)}
+.sum i{font-style:normal;font-size:20px;display:block}.sum strong{display:block;font-size:26px;line-height:1.1;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sum span{font-size:11px}
+.ph{width:100%;max-height:170px;object-fit:cover;border-radius:14px;margin-top:8px}
+.modal{position:fixed;inset:0;background:#030710aa;backdrop-filter:blur(4px);z-index:9;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.rec{background:#fff;color:#111;border-radius:14px;padding:18px;font-size:14px;border-top:6px solid #2f6bff;box-shadow:var(--sh)}
+.rec h2{margin:0 0 2px;font-size:18px}.rec hr{border:0;border-top:1px dashed #aaa;margin:10px 0}.rec td{padding:2px 8px 2px 0;vertical-align:top}
+.chips{display:flex;gap:6px;margin:4px 0 12px;overflow:auto}.chips button{background:var(--card);color:var(--mu);box-shadow:none;border:1px solid var(--bd);padding:6px 14px;font-size:13px;border-radius:99px}.chips button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;box-shadow:var(--sh);cursor:pointer}
+.tl i{font-style:normal;font-size:19px;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#2f6bff22;margin-bottom:4px}.tl strong{display:block;font-size:28px;line-height:1.15;color:var(--tx)}
+.tl span{display:block;font-size:12px;color:var(--mu);line-height:1.25}.tl small{display:block;font-size:11px;color:var(--wr);font-weight:600;margin-top:2px}
+.tl.w{grid-column:1/-1;background:linear-gradient(135deg,#0b3a8a,#2f6bff 60%,#00b7ff);border:0}.tl.w strong{color:#fff;font-size:34px}.tl.w span,.tl.w small{color:#dbe9ff}.tl.w i{background:#ffffff26}
+.tl.al strong{color:var(--wr)}
+.lkb{border:1px solid var(--bd);border-radius:14px;padding:10px 10px 2px;margin-bottom:10px;background:var(--card)}
+details.dt{margin-top:18px}details.dt summary{cursor:pointer;font-weight:700;padding:12px 14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;list-style:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#141414;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;font-size:14px;box-shadow:0 8px 24px #0006;max-width:90%}
+.cal{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:12px;box-shadow:var(--sh)}
+.cal .cn{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}.cal h3{margin:0;font-size:17px;text-align:center;flex:1}.cal h3:first-letter,.dayh:first-letter{text-transform:uppercase}
+.cal .wd,.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .wd{font-size:11px;color:var(--mu);font-weight:700;margin-bottom:4px}
+.cd{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;color:var(--tx);box-shadow:none;border-radius:12px;padding:0;font-weight:600;font-size:14px}
+.cd.tod{border:1.5px solid var(--ac)}.cd.sel{background:var(--ac);color:#fff}
+.cd em{display:flex;gap:3px;height:6px}.cd u{width:6px;height:6px;border-radius:50%;background:var(--ac2);display:block}.cd.sel u{background:#fff}.cd u.f{background:var(--ok)}
+.dayh{margin:16px 0 4px;font-weight:700;font-size:16px}
+.clist{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:4px 14px;margin-top:10px;box-shadow:var(--sh)}
+.crow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}.crow:last-child{border:0}
+.crow .av{width:38px;height:38px;border-radius:50%}.crow>div:nth-child(2){flex:1;min-width:0}.crow .mu{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crow>span{color:var(--mu);font-size:22px}
+.qtot{background:#0f1726;color:#fff;border-radius:16px;padding:12px 14px;margin:12px 0}.qtot .r{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}.qtot .big{font-size:22px;font-weight:800;color:#7fd4ff;border-top:1px solid #ffffff22;margin-top:6px;padding-top:8px}
+.qn{font-size:12px;color:var(--mu);font-weight:700}
+.xc{display:flex;flex-wrap:wrap;gap:6px}.xb{background:var(--card);color:var(--tx);box-shadow:none;border:1px solid var(--bd);padding:6px 12px;font-size:13px;border-radius:99px}.xb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.fh{margin:16px 0 4px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}.sheet p{margin:3px 0}
+@media print{body>*:not(#m){display:none!important}.modal{position:static;background:none;backdrop-filter:none}.sheet{max-height:none;padding:0}.no{display:none}}
+</style></head><body>
+<header><div class="hero"><img class="logo" alt="Center Digitais"><div><b>Gestão</b><p>Agenda e garantias</p></div><div class="st" id="dt"></div></div></header>
+<main id="v"></main>
+<nav id="nv"></nav><div id="m"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+try{[['icon','favicon.png','image/png'],['apple-touch-icon','apple-touch-icon.png',''],['manifest','manifest.json','']].forEach(function(a){if(!document.head.querySelector('link[rel="'+a[0]+'"]')){var l=document.createElement('link');l.rel=a[0];l.href=a[1];if(a[2])l.type=a[2];document.head.appendChild(l)}})}catch(e){}
+const $=s=>document.querySelector(s);
+const K='cd_v1';
+let S={clients:[],stock:[{id:1,model:'Fechadura de sobrepor',qty:5,min:2},{id:2,model:'Fechadura de embutir com maçaneta',qty:3,min:2},{id:3,model:'Intelbras FR 101',qty:4,min:2}],months:6};
+try{const r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+const MODELOS=['Sobrepor','Deadbolt','Embutir com maçaneta','Embutir sem maçaneta','Embutir robusta'];
+const EXTRAS=['Puxador','Olho mágico','Batente de porta','Dobradiça','Cilindro / miolo','Kit de fixação','Ajuste / reparo na porta','Remoção de fechadura antiga','Deslocamento'];
+let tmpExtras=[],tmpCP='';
+const CNPJ='44.282.161/0001-90';
+const lk=c=>c.locks&&c.locks.length?c.locks:(c.model?[c.model]:[]);
+(function(){const ren={'Fechadura de sobrepor':'Sobrepor','Fechadura de embutir com maçaneta':'Embutir com maçaneta'};let n=0;
+S.stock.forEach(s=>{if(ren[s.model])s.model=ren[s.model]});
+S.clients.forEach(c=>{if(ren[c.model])c.model=ren[c.model];c.locks=(c.locks||(c.model?[c.model]:[])).map(m=>ren[m]||m)});
+MODELOS.forEach(m=>{if(!S.stock.some(s=>s.model===m))S.stock.push({id:Date.now()+(n++),model:m,qty:0,min:1})})})();
+let tab='db',filter='',per='mes';
+S.quotes=S.quotes||[];S.qn=S.qn||0;S.prices=S.prices||{};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Sem espaço para salvar (fotos muito grandes?)')}}
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):'—';
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const addM=(d,n)=>{const x=new Date(d+'T12:00');x.setMonth(x.getMonth()+n);return x.toISOString().slice(0,10)};
+const phone=p=>{let n=(p||'').replace(/\D/g,'');return n.startsWith('55')?n:'55'+n};
+const wa=(p,t)=>'https://wa.me/'+phone(p)+'?text='+encodeURIComponent(t);
+const addD=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const brl=v=>(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const PER={dia:'Hoje',sem:'7 dias',mes:'Mês',all:'Tudo'};
+const wEnd=(c,k)=>c[k]>0?addM(c.installDate||c.date,c[k]):null;
+const bat=c=>c.status==='feito'&&c.pilhas>0&&c.installDate?addM(c.installDate,c.pilhas):null;
+const inPer=d=>{if(!d)return false;const t=today();return per==='dia'?d===t:per==='sem'?(d>=addD(t,-6)&&d<=t):per==='mes'?d.slice(0,7)===t.slice(0,7):true};
+const TABS=[['db','🏠','Início'],['ag','📅','Agenda'],['cl','👥','Clientes'],['or','🧾','Orçamentos'],['es','📦','Estoque']];
+function render(){
+ $('#nv').innerHTML=TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()"><b>${t[1]}</b>${t[2]}</button>`).join('');
+ $('#v').innerHTML={db:vDb,ag:vAg,cl:vCl,or:vOr,es:vEs}[tab]();
+}
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DSEM=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const fdl=d=>{const x=new Date(d+'T12:00');return DSEM[x.getDay()]+', '+x.getDate()+' de '+MESES[x.getMonth()]+' de '+x.getFullYear()};
+let calY=new Date().getFullYear(),calM=new Date().getMonth(),selD=null,presetD=null,presetC=null;
+function calGo(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render()}
+function calToday(){const x=new Date(today()+'T12:00');calY=x.getFullYear();calM=x.getMonth();selD=today();render()}
+function vAg(){
+ if(!selD)selD=today();
+ const dim=new Date(calY,calM+1,0).getDate(),off=new Date(calY,calM,1).getDay(),by={};
+ S.clients.forEach(c=>{if(c.date)(by[c.date]=by[c.date]||[]).push(c)});
+ let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
+ for(let d=1;d<=dim;d++){const ds=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),l=by[ds]||[],pn=l.filter(c=>c.status!=='feito').length,fn=l.length-pn;
+  cells+=`<button class="cd ${ds===today()?'tod':''} ${ds===selD?'sel':''}" onclick="selD='${ds}';render()"><span>${d}</span><em>${pn?'<u></u>':''}${fn?'<u class="f"></u>':''}</em></button>`}
+ const dayL=(by[selD]||[]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const up=S.clients.filter(c=>c.status!=='feito').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const dn=S.clients.filter(c=>c.status==='feito').sort((a,b)=>(b.installDate||'').localeCompare(a.installDate||''));
+ return `<div class="cal"><div class="cn"><button class="s g" onclick="calGo(-1)">‹</button><h3>${MESES[calM]} de ${calY}</h3><button class="s g" onclick="calGo(1)">›</button></div>
+ <div class="wd">${['D','S','T','Q','Q','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="gr">${cells}</div>
+ <div class="row sp" style="margin-top:8px"><span class="mu"><span style="color:var(--ac)">●</span> agendado &nbsp;<span style="color:var(--ok)">●</span> concluído</span><button class="s g" onclick="calToday()">Hoje</button></div></div>
+ <div class="dayh">${fdl(selD)}</div>
+ ${dayL.map(card).join('')||'<p class="mu">Nenhum serviço neste dia.</p>'}
+ <button style="margin-top:6px" onclick="presetD=selD;editC()">+ Agendar neste dia</button>
+ <div class="sec"><b>Próximos agendamentos (${up.length})</b></div>${up.map(card).join('')||'<p class="mu">Nenhum serviço agendado.</p>'}
+ <div class="sec"><b>✅ Concluídos (${dn.length})</b></div>${dn.map(card).join('')||'<p class="mu">Nenhum serviço concluído ainda.</p>'}`;
+}
+function extra(c){const b=bat(c);return `<div class="mu" style="margin-top:6px">✅ ${fd(c.installDate)}${c.valor?' · '+brl(c.valor):''}<br>🛡 Instalação ${wEnd(c,'wInst')?'até '+fd(wEnd(c,'wInst')):'sem garantia'} · Produto ${wEnd(c,'wProd')?'até '+fd(wEnd(c,'wProd')):'sem garantia'}${b?`<br>🔋 Trocar pilhas em ${fd(b)}${c.remindedAt?' (avisado)':''}`:''}</div>`}
+function card(c){
+ const tg=c.status==='feito'?'<span class="tag ok">Instalado</span>':`<span class="tag ac">${fd(c.date)} ${esc(c.time)}</span>`;
+ return `<div class="card cc ${c.status==='feito'?'fin':''}"><div class="ct"><div class="av">${esc(c.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><div><b>${esc(c.name)}</b></div>${tg}</div>
+ <div class="mu">📍 ${esc(c.addr)||'sem endereço'}<br>🔑 ${esc(c.model)||'modelo não informado'}${c.phone?'<br>📱 '+esc(c.phone):''}${c.extras&&c.extras.length?'<br>➕ '+esc(c.extras.join(', ')):''}</div>${c.status==='feito'?extra(c):''}
+ ${c.photo?`<img class="ph" src="${c.photo}">`:''}${c.photoDone?`<img class="ph" src="${c.photoDone}">`:''}
+ <div class="row" style="margin-top:8px">
+ ${c.status!=='feito'?`<button class="s" onclick="concDlg(${c.id})">✔ Concluir</button><button class="s g" onclick="conf(${c.id})">📨 Confirmar</button>`:`<button class="s g" onclick="concDlg(${c.id},1)">⚙ Conclusão</button>${bat(c)?`<a href="${wa(c.phone,msgPilha(c))}" target="_blank" rel="noopener" onclick="mark(${c.id})"><button class="s">🔋 Avisar pilhas</button></a>`:''}`}
+ <button class="s g" onclick="window._gm=null;window._rv=null;window._sn=null;rec(${c.id})">🧾 Comprovante</button>
+ ${c.addr?`<a href="https://waze.com/ul?q=${encodeURIComponent(c.addr)}&navigate=yes" target="_blank" rel="noopener"><button class="s g">🚗 Waze</button></a>`:''}
+ <button class="s g" onclick="editC(${c.id})">✏️</button></div></div>`;
+}
+function cliGroups(){const m={};S.clients.forEach(c=>{const k=(c.name||'').trim().toLowerCase();(m[k]=m[k]||[]).push(c)});return Object.values(m).map(r=>r.sort((a,b)=>(b.date||'').localeCompare(a.date||''))).sort((a,b)=>a[0].name.localeCompare(b[0].name,'pt-BR'))}
+function vCl(){
+ const l=cliGroups().filter(r=>(r[0].name+' '+(r.map(x=>x.addr).find(Boolean)||'')).toLowerCase().includes(filter.toLowerCase()));window._cl=l;
+ return `<div class="sec"><b>Clientes (${l.length})</b></div>
+ <input placeholder="Buscar por nome ou endereço" value="${esc(filter)}" oninput="filter=this.value;const p=this.selectionStart;render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(p,p)" style="margin-top:6px">
+ <div class="clist">${l.map((r,i)=>`<div class="crow" onclick="cliInfo(${i})"><div class="av">${esc(r[0].name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><div><b>${esc(r[0].name)}</b><div class="mu">📍 ${esc(r.map(x=>x.addr).find(Boolean))||'sem endereço'}</div></div><span>›</span></div>`).join('')||'<p class="mu" style="padding:10px 0">Nenhum cliente encontrado.</p>'}</div>
+ <p class="mu" style="margin-top:12px">Toque em um cliente para consultar a ficha. Os clientes são criados ao fazer um agendamento.</p>`;
+}
+const fmtP=p=>{const d=(p||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11?'('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7):d.length===10?'('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6):(p||'')};
+function cliInfo(i){
+ const r=window._cl[i],t=today(),ph=r.map(x=>x.phone).find(Boolean),ad=r.map(x=>x.addr).find(Boolean);
+ const f=e=>e?(e>=t?`<span class="tag ok">até ${fd(e)}</span>`:`<span class="tag wr">venceu ${fd(e)}</span>`):'<span class="tag">sem garantia</span>';
+ const done=r.filter(x=>x.status==='feito'),bt=r.map(bat).filter(Boolean).sort().pop(),obs=[...new Set(r.map(x=>(x.obs||'').trim()).filter(Boolean))],ex=[...new Set(r.flatMap(x=>x.extras||[]))],fotos=r.flatMap(x=>[x.photo,x.photoDone]).filter(Boolean);
+ const S_=(tt,b)=>b?`<div class="fh">${tt}</div>${b}`:'';
+ modal(`<div class="ct"><div class="av">${esc(r[0].name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><div><b style="font-size:18px">${esc(r[0].name)}</b><div class="mu">${r.length} serviço(s)</div></div></div>
+ ${S_('Contato',`<p>📱 ${esc(fmtP(ph))||'não informado'}</p><p>📍 ${esc(ad)||'sem endereço'}</p>`)}
+ ${S_('Fechaduras',r.filter(x=>x.model).map(x=>`<p>🔑 ${esc(x.model)} <span class="mu">· ${fd(x.installDate||x.date)}</span></p>`).join(''))}
+ ${S_('Serviços extras',ex.length?`<p>${esc(ex.join(', '))}</p>`:'')}
+ ${S_('Garantias',done.map(x=>`<p><span class="mu">${fd(x.installDate)}</span><br>Instalação ${f(wEnd(x,'wInst'))} Produto ${f(wEnd(x,'wProd'))}</p>`).join(''))}
+ ${S_('Pilhas',bt?`<p>🔋 Trocar em ${fd(bt)}</p>`:'')}
+ ${S_('Observações da porta',obs.map(o=>`<p>${esc(o)}</p>`).join(''))}
+ ${S_('Histórico',r.map(x=>`<p>${fd(x.installDate||x.date)} · ${x.status==='feito'?'Concluído'+(x.valor?' · '+brl(x.valor):''):'Agendado'}</p>`).join(''))}
+ ${fotos.length?`<div class="fh">Fotos</div>${fotos.map(s=>`<img class="ph" src="${s}">`).join('')}`:''}
+ <div class="row" style="margin-top:16px">${ph?`<a href="${wa(ph,'')}" target="_blank" rel="noopener"><button class="s">💬 WhatsApp</button></a>`:''}${ad?`<a href="https://waze.com/ul?q=${encodeURIComponent(ad)}&navigate=yes" target="_blank" rel="noopener"><button class="s g">🚗 Waze</button></a>`:''}<button class="s g" onclick="close_()">Fechar</button></div>`);
+}
+function vEs(){
+ return `<div class="row sp"><b>Estoque</b><button onclick="editS()">+ Modelo</button></div>
+ ${S.stock.map(s=>`<div class="card row sp"><div><b>${esc(s.model)}</b><div class="mu">Mínimo: ${s.min} ${s.qty<=s.min?'<span class="tag wr">repor</span>':''}</div></div>
+ <div class="row"><button class="s g" onclick="qty(${s.id},-1)">−</button><b style="min-width:22px;text-align:center">${s.qty}</b><button class="s g" onclick="qty(${s.id},1)">+</button><button class="s g" onclick="editS(${s.id})">✏️</button></div></div>`).join('')||'<p class="mu">Sem itens.</p>'}`;
+}
+function posTasks(){const l=[];S.clients.filter(c=>c.status==='feito'&&c.installDate).forEach(c=>{if(!c.posDone)l.push({c,k:'pos',due:addD(c.installDate,7)});const b=bat(c);if(b&&!c.remindedAt)l.push({c,k:'bat',due:b})});return l.sort((a,b)=>a.due.localeCompare(b.due))}
+const T=(i,v,l,s,tb,cl)=>`<div class="tl ${cl||''}" onclick="tab='${tb}';render()"><i>${i}</i><strong>${v}</strong><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+function pv(id,k){const c=S.clients.find(x=>x.id==id);if(k==='pos')c.posDone=true;else c.remindedAt=today();save();setTimeout(render,300)}
+function vDb(){
+ const t=today(),A=S.clients,ag=A.filter(c=>c.status!=='feito'),dn=A.filter(c=>c.status==='feito');
+ const hoje=ag.filter(c=>c.date===t),prox=ag.filter(c=>c.date>t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),atr=ag.filter(c=>c.date<t).length;
+ const pd=dn.filter(c=>inPer(c.installDate)),fat=pd.reduce((s,c)=>s+(c.valor||0),0);
+ const gi=dn.filter(c=>{const e=wEnd(c,'wInst');return e&&e>=t}),gp=dn.filter(c=>{const e=wEnd(c,'wProd');return e&&e>=t});
+ const lim=addD(t,30),exp=[];dn.forEach(c=>[['wInst','Instalação'],['wProd','Produto']].forEach(([k,n])=>{const e=wEnd(c,k);if(e&&e>=t&&e<=lim)exp.push({c,n,e})}));exp.sort((a,b)=>a.e.localeCompare(b.e));
+ const pvl=posTasks().filter(x=>x.due<=t);
+ return `<div class="chips">${Object.keys(PER).map(k=>`<button class="${per==k?'on':''}" onclick="per='${k}';render()">${PER[k]}</button>`).join('')}</div>
+ <div class="grid">
+ ${T('💰',brl(fat),'Faturamento · '+PER[per],pd.length+' serviço(s) concluído(s)','ag','w')}
+ ${T('📅',hoje.length,'Agendamentos do dia',atr?atr+' em atraso':'','ag')}
+ ${T('🚚',prox.length,'Próximas instalações',prox[0]?'Próxima: '+fd(prox[0].date):'','ag')}
+ ${T('✅',pd.length,'Serviços concluídos',PER[per],'ag')}
+ ${T('⏳',ag.length,'Serviços pendentes',atr?atr+' em atraso':'','ag')}
+ </div>
+ <div class="sec"><b>📅 Hoje (${hoje.length})</b></div>${hoje.map(card).join('')||'<p class="mu">Sem agendamentos para hoje.</p>'}
+ <div class="sec"><b>🚚 Próximas instalações</b></div>${prox.slice(0,3).map(card).join('')||'<p class="mu">Nenhuma instalação futura agendada.</p>'}
+ <details class="dt"><summary>📞 Pós-venda, lembretes e garantias${pvl.length+exp.length?' ('+(pvl.length+exp.length)+')':''}</summary><div class="sec"><b>📞 Pós-venda e lembretes</b></div>${pvl.map(x=>`<div class="card row sp"><div><b>${esc(x.c.name)}</b><div class="mu">${x.k==='pos'?'📞 Pós-venda':'🔋 Trocar pilhas'} · ${fd(x.due)}</div></div><div class="row"><a href="${wa(x.c.phone,x.k==='pos'?msgPos(x.c):msgPilha(x.c))}" target="_blank" rel="noopener" onclick="pv(${x.c.id},'${x.k}')"><button class="s">💬</button></a><button class="s g" onclick="pv(${x.c.id},'${x.k}')">✔ Feito</button></div></div>`).join('')||'<p class="mu">Nada pendente 🎉</p>'}
+ <div class="sec"><b>⚠️ Garantias a vencer</b></div>${exp.map(x=>`<div class="card row sp"><div><b>${esc(x.c.name)}</b><div class="mu">${x.n} · vence ${fd(x.e)}</div></div><span class="tag wr">${Math.round((new Date(x.e+'T12:00')-new Date(t+'T12:00'))/864e5)} dias</span></div>`).join('')||'<p class="mu">Nenhuma garantia vencendo nos próximos 30 dias.</p>'}</details>`;
+}
+function msgPos(c){return `Olá, ${c.name.split(' ')[0]}! Aqui é da Center Digitais 🔐\nPassando para saber como está a sua fechadura digital${c.model?' ('+c.model+')':''}. Está tudo funcionando bem? Qualquer dúvida, estamos à disposição! (79) 99195-2802`}
+function msgPilha(c){return `Olá, ${c.name.split(' ')[0]}! Aqui é da Center Digitais 🔐\nPassando para lembrar: já faz cerca de ${c.pilhas} meses da instalação da sua fechadura digital${c.model?' ('+c.model+')':''}. Recomendamos trocar as pilhas para manter tudo funcionando com segurança. Precisando de ajuda, é só chamar! (79) 99195-2802`}
+function mark(id){const c=S.clients.find(x=>x.id==id);c.remindedAt=today();save();setTimeout(render,300)}
+function qty(id,n){const s=S.stock.find(x=>x.id==id);s.qty=Math.max(0,s.qty+n);save();render()}
+function concDlg(id,ed){
+ const c=S.clients.find(x=>x.id==id);tmpCP=c.photoDone||'';const ms=lk(c).filter(m=>S.stock.some(s=>s.model===m));
+ modal(`<b>${ed?'Dados da conclusão':'Concluir instalação'}</b><div class="mu">${esc(c.name)}</div><br>
+ <label>Data da instalação</label><input id="cd" type="date" value="${c.installDate||today()}">
+ <label>Valor do serviço (R$)</label><input id="cv" type="number" step="0.01" inputmode="decimal" value="${c.valor||''}">
+ <div class="row"><div style="flex:1"><label>Garantia instalação (meses)</label><input id="ci" type="number" value="${c.wInst??12}"></div><div style="flex:1"><label>Garantia produto (meses)</label><input id="cp" type="number" value="${c.wProd??12}"></div></div>
+ <div class="card" style="margin:4px 0 10px"><b>🔋 Lembrete de troca de pilhas</b><div class="mu">Meses após a instalação (0 = não lembrar)</div><input id="cb" type="number" value="${c.pilhas??6}"></div>
+ ${!ed&&ms.length?`<label class="row" style="color:var(--tx);font-size:14px"><input id="cs" type="checkbox" checked style="width:auto;margin:0"> Dar baixa de 1 unidade no estoque (${esc(ms.join(', '))})</label><br>`:''}
+ <label>Foto da instalação (opcional)</label><input id="cph" type="file" accept="image/*" onchange="picC(this)"><img id="cpv" class="ph" ${tmpCP?`src="${tmpCP}"`:'hidden'}><button id="crm" class="s d" style="margin:6px 0 10px" onclick="rmCP()" ${tmpCP?'':'hidden'}>🗑 Excluir foto</button>
+ <div class="row"><button onclick="saveConc(${id},${ed?1:0})">${ed?'Salvar':'Concluir'}</button><button class="g" onclick="close_()">Cancelar</button></div>`);
+}
+function picC(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/im.width),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);tmpCP=cv.toDataURL('image/jpeg',.6);const p=$('#cpv');p.src=tmpCP;p.hidden=false;$('#crm').hidden=false};im.src=r.result};r.readAsDataURL(f)}
+function rmCP(){tmpCP='';const p=$('#cpv');p.hidden=true;p.removeAttribute('src');$('#crm').hidden=true;$('#cph').value='';toast('Foto removida')}
+function saveConc(id,ed){
+ const c=S.clients.find(x=>x.id==id),sb=$('#cs');
+ if(!ed&&sb&&sb.checked){lk(c).forEach(m=>{const s=S.stock.find(x=>x.model===m);if(s&&s.qty>0)s.qty--})}
+ Object.assign(c,{status:'feito',installDate:$('#cd').value||today(),valor:+$('#cv').value||0,wInst:+$('#ci').value||0,wProd:+$('#cp').value||0,pilhas:+$('#cb').value||0,photoDone:tmpCP});
+ if(!ed){c.remindedAt=null;c.posDone=false}
+ save();close_();render();
+}
+function close_(){$('#m').innerHTML=''}
+function modal(h){$('#m').innerHTML=`<div class="modal" onclick="if(event.target==this)close_()"><div class="sheet">${h}</div></div>`}
+let tmpPhoto='';
+function editC(id){const pd=presetD;presetD=null;
+ const c=S.clients.find(x=>x.id==id)||presetC||{};presetC=null;tmpPhoto=c.photo||'';tmpExtras=[...(c.extras||[])];tmpLocks=lk(c).length?[...lk(c)]:[''];tmpNames=lk(c).length?lk(c).map((_,i)=>(c.lockNames||[])[i]||''):[''];
+ modal(`<b>${id?'Editar cliente':'Novo agendamento'}</b><br><br>
+ <label>Nome</label><input id="fn" value="${esc(c.name)}">
+ <label>WhatsApp</label><input id="fp" type="tel" placeholder="(79) 9...." value="${esc(c.phone)}">
+ <label>Endereço</label><input id="fa" value="${esc(c.addr)}">
+ <label>Fechaduras</label><div id="lks"></div><button class="s g" onclick="tmpLocks.push('');tmpNames.push('');renderLks()">+ Adicionar outra fechadura</button><div style="height:10px"></div>
+ <label>Serviços extras</label><div class="xc" id="xc"></div><div class="row" style="flex-wrap:nowrap;gap:6px;margin:6px 0 10px"><input id="xo" placeholder="Outro serviço (ex.: tranca adicional)" style="margin:0"><button class="s g" style="white-space:nowrap" onclick="addXo()">+ Incluir</button></div>
+ <div class="row"><div style="flex:1"><label>Data</label><input id="fd" type="date" value="${c.date||pd||today()}"></div><div style="flex:1"><label>Hora</label><input id="ft" type="time" value="${c.time||'09:00'}"></div></div>
+ <label>Valor do serviço (R$)</label><input id="fv" type="number" step="0.01" inputmode="decimal" value="${c.valor||''}"><label>Foto da porta</label><input id="fph" type="file" accept="image/*" onchange="pic(this)"><img id="pv" class="ph" ${tmpPhoto?`src="${tmpPhoto}"`:'hidden'}><button id="rmp" class="s d" style="margin:6px 0 8px" onclick="rmPh()" ${tmpPhoto?'':'hidden'}>🗑 Excluir foto</button>
+ <label>Observações (altura, espessura da porta, lado de abertura…)</label><textarea id="fo" rows="2">${esc(c.obs)}</textarea>
+ <div class="row sp" style="margin-top:6px"><div class="row"><button onclick="saveC(${id||0})">Salvar</button><button class="g" onclick="close_()">Cancelar</button></div>${id?`<button class="d" onclick="delC(${id})">Excluir</button>`:''}</div>`);renderLks();renderX();
+}
+function renderX(){const l=[...EXTRAS,...tmpExtras.filter(x=>!EXTRAS.includes(x))];window._xl=l;$('#xc').innerHTML=l.map((x,i)=>`<button class="xb ${tmpExtras.includes(x)?'on':''}" onclick="togX(${i})">${tmpExtras.includes(x)?'✓ ':'+ '}${esc(x)}</button>`).join('')}
+function togX(i){const n=window._xl[i],k=tmpExtras.indexOf(n);if(k>=0)tmpExtras.splice(k,1);else tmpExtras.push(n);renderX()}
+function addXo(){const v=$('#xo').value.trim();if(v&&!tmpExtras.includes(v))tmpExtras.push(v);$('#xo').value='';renderX()}
+function rmPh(){tmpPhoto='';const p=$('#pv');p.hidden=true;p.removeAttribute('src');$('#rmp').hidden=true;$('#fph').value='';toast('Foto removida. Toque em Salvar para confirmar')}
+let tmpLocks=[''],tmpNames=[''];
+const opts=m=>[...MODELOS,...(m&&!MODELOS.includes(m)?[m]:[])].map(o=>`<option ${o===m?'selected':''}>${esc(o)}</option>`).join('');
+function renderLks(){$('#lks').innerHTML=tmpLocks.map((m,i)=>`<div class="lkb"><div class="row sp"><label>Fechadura ${i+1}</label>${tmpLocks.length>1?`<button class="s d" onclick="tmpLocks.splice(${i},1);tmpNames.splice(${i},1);renderLks()">✕ Remover</button>`:''}</div><input placeholder="Nome da fechadura (ex.: Intelbras FR 101)" value="${esc(tmpNames[i]||'')}" oninput="tmpNames[${i}]=this.value"><select onchange="tmpLocks[${i}]=this.value"><option value="">Selecione o modelo</option>${opts(m)}</select></div>`).join('')}
+function pic(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/im.width),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);tmpPhoto=cv.toDataURL('image/jpeg',.6);const p=$('#pv');p.src=tmpPhoto;p.hidden=false;$('#rmp').hidden=false};im.src=r.result};r.readAsDataURL(f)}
+function saveC(id){
+ const n=$('#fn').value.trim();if(!n){toast('Informe o nome');return}
+ const P=tmpLocks.map((m,i)=>({m,n:(tmpNames[i]||'').trim()})).filter(x=>x.m||x.n);const d={name:n,phone:$('#fp').value,addr:$('#fa').value,locks:P.map(x=>x.m),lockNames:P.map(x=>x.n),model:P.map(x=>x.n&&x.m?x.n+' ('+x.m+')':x.n||x.m).join(', '),date:$('#fd').value,time:$('#ft').value,obs:$('#fo').value,photo:tmpPhoto,extras:[...tmpExtras],valor:+$('#fv').value||0};
+ let nid=id;if(id)Object.assign(S.clients.find(x=>x.id==id),d);else{nid=Date.now();S.clients.push({id:nid,status:'agendado',...d})}
+ if(d.date){selD=d.date;const xd=new Date(d.date+'T12:00');calY=xd.getFullYear();calM=xd.getMonth()}
+ save();close_();render();if(!id)conf(nid);
+}
+function delC(id){ask('Excluir este cliente?',()=>{S.clients=S.clients.filter(x=>x.id!=id);save();close_();render()})}
+function editS(id){
+ const s=S.stock.find(x=>x.id==id)||{model:'',qty:0,min:2};
+ modal(`<b>${id?'Editar':'Novo'} modelo</b><br><br><label>Modelo</label><input id="sm" value="${esc(s.model)}">
+ <div class="row"><div style="flex:1"><label>Quantidade</label><input id="sq" type="number" value="${s.qty}"></div><div style="flex:1"><label>Alerta abaixo de</label><input id="sn" type="number" value="${s.min}"></div></div>
+ <div class="row sp"><div class="row"><button onclick="saveS(${id||0})">Salvar</button><button class="g" onclick="close_()">Cancelar</button></div>${id?`<button class="d" onclick="S.stock=S.stock.filter(x=>x.id!=${id});save();close_();render()">Excluir</button>`:''}</div>`);
+}
+function saveS(id){const d={model:$('#sm').value.trim(),qty:+$('#sq').value||0,min:+$('#sn').value||0};if(!d.model)return;
+ if(id)Object.assign(S.stock.find(x=>x.id==id),d);else S.stock.push({id:Date.now(),...d});save();close_();render()}
+const LOGO='data:image/png;base64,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';
+let cfH=2;
+const waTo=(p,t)=>((p||'').replace(/\D/g,'').length>=8?'https://wa.me/'+phone(p):'https://wa.me/')+'?text='+encodeURIComponent(t);
+function evt(c,hh){const s=new Date(c.date+'T'+(c.time||'09:00')+':00-03:00'),e=new Date(s.getTime()+hh*36e5),f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');return{s:f(s),e:f(e)}}
+let cfFull=false;
+function gcal(c,hh){const t=evt(c,hh);let u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Instalação Center Digitais')+'&dates='+t.s+'/'+t.e;if(cfFull)u+='&details='+encodeURIComponent('Fechadura: '+(c.model||'-')+'\nContato: (79) 99195-2802')+'&location='+encodeURIComponent(c.addr||'');return u}
+function icsTx(c,hh){const t=evt(c,hh),bs=String.fromCharCode(92),x=s=>String(s||'').split(bs).join(bs+bs).split('\n').join(bs+'n').split(',').join(bs+',').split(';').join(bs+';'),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Center Digitais//Agenda//PT','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+c.id+'@centerdigitais','DTSTAMP:'+now,'DTSTART:'+t.s,'DTEND:'+t.e,'SUMMARY:'+x('Instalação de fechadura digital - Center Digitais'),'LOCATION:'+x(c.addr),'DESCRIPTION:'+x('Fechadura: '+(c.model||'-')+'\nContato: (79) 99195-2802'),'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Instalação em 1 hora','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function cfMsg(c){const dia=new Date(c.date+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'});
+ const b=[c.addr?'• Endereço: '+c.addr:'',c.model?'• Fechadura: '+c.model:'',c.extras&&c.extras.length?'• Extras: '+c.extras.join(', '):''].filter(Boolean).join('\n');
+ return `Center Digitais ⚡️\nOlá, ${(c.name||'').trim().split(/\s+/)[0]}!\nSeu agendamento está confirmado:\n📅 ${dia}, ${fd(c.date)} às ${c.time||'09:00'}\n${b?b+'\n':''}\nToque no link para salvar na sua agenda:\n${gcal(c,cfH)}\n\nCNPJ: ${CNPJ}\n(79) 99195-2802`}
+function cfHref(id){const c=S.clients.find(x=>x.id==id);$('#cwa').href=waTo(c.phone,$('#cmsg').value)}
+function cfUpd(id){const c=S.clients.find(x=>x.id==id);$('#cmsg').value=cfMsg(c);cfHref(id)}
+function cfSent(id){const c=S.clients.find(x=>x.id==id);c.confirmedAt=today();save();render()}
+function cfIcs(id){const c=S.clients.find(x=>x.id==id);
+ const nm=c.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ saveFile({filename:'Agendamento-'+nm+'.ics',data:icsTx(c,cfH)}).then(()=>toast('Convite salvo')).catch(e=>{if(!e||e.code!=='declined')toast('Não foi possível salvar o convite')})}
+function conf(id){const c=S.clients.find(x=>x.id==id);if(!c)return;
+ modal(`<b>📨 Confirmar agendamento</b><div class="mu">${esc(c.name)} · ${fd(c.date)} às ${esc(c.time)}</div><br>
+ <label>Duração prevista do serviço</label><select onchange="cfH=+this.value;cfUpd(${id})">${[1,2,3,4].map(n=>`<option value="${n}" ${n==cfH?'selected':''}>${n} hora${n>1?'s':''}</option>`).join('')}</select>
+ <label class="row" style="color:var(--tx);font-size:14px;margin-bottom:8px"><input type="checkbox" style="width:auto;margin:0" ${cfFull?'checked':''} onchange="cfFull=this.checked;cfUpd(${id})"> Incluir endereço e detalhes no evento (link mais longo)</label><label>Mensagem para o cliente (editável)</label><textarea id="cmsg" rows="9" oninput="cfHref(${id})"></textarea>
+ <p class="mu">O cliente toca no link da mensagem e o evento entra na agenda dele com um clique (Google Agenda). Para iPhone ou Outlook, baixe o convite .ics e envie junto.</p>
+ <div class="row"><a id="cwa" href="#" target="_blank" rel="noopener" onclick="cfSent(${id})"><button>💬 Enviar pelo WhatsApp</button></a><button class="g" onclick="cfIcs(${id})">📅 Baixar convite (.ics)</button><button class="g" onclick="close_()">Fechar</button></div>
+ ${c.confirmedAt?`<p class="mu">Confirmação enviada em ${fd(c.confirmedAt)}.</p>`:''}`);
+ cfUpd(id)}
+const padN=n=>String(n).padStart(4,'0'),brlP=v=>brl(v).replace(/\u00a0/g,' ');
+const QDESC=[...MODELOS.map(m=>'Fechadura '+m),'Instalação de fechadura digital',...EXTRAS,'Mão de obra','Controle de acesso','Automação residencial'];
+let tmpQ=null;
+function newQ(){return{id:Date.now(),num:0,name:'',phone:'',addr:'',items:[{d:'',q:1,p:''}],dt:'R$',dv:'',val:7,pay:'À vista (PIX, dinheiro ou cartão) ou parcelado no cartão.',obs:'',status:'pendente',date:today()}}
+function qTot(q){const sub=q.items.reduce((s,i)=>s+(+i.q||0)*(+i.p||0),0),dv=+q.dv||0,dsc=q.dt==='%'?sub*Math.min(dv,100)/100:Math.min(dv,sub);return{sub,dsc,tot:Math.max(0,sub-dsc)}}
+const qUntil=q=>addD(q.date,+q.val||0);
+function vOr(){
+ const l=[...S.quotes].sort((a,b)=>b.id-a.id),ap=l.filter(q=>q.status==='aprovado').reduce((s,q)=>s+qTot(q).tot,0);
+ return `<div class="sec"><b>Orçamentos (${l.length})</b><button onclick="editQ()">+ Novo</button></div>
+ ${l.length?`<p class="mu" style="margin:0 0 6px">Aprovados: <b style="color:var(--ok)">${brl(ap)}</b></p>`:''}
+ ${l.map(q=>{const t=qTot(q),ex=q.status==='pendente'&&qUntil(q)<today(),tg=ex?'<span class="tag wr">Vencido</span>':q.status==='aprovado'?'<span class="tag ok">Aprovado</span>':q.status==='recusado'?'<span class="tag">Recusado</span>':'<span class="tag ac">Pendente</span>';
+ return `<div class="card cc ${q.status==='aprovado'?'fin':''}"><div class="row sp"><span class="qn">Nº ${padN(q.num)} · ${fd(q.date)}</span>${tg}</div>
+ <div style="font-size:16px;font-weight:700;margin-top:2px">${esc(q.name)}</div>
+ <div class="mu">${q.items.length} item(ns) · válido até ${fd(qUntil(q))}</div>
+ <div style="font-size:22px;font-weight:800;margin:4px 0 8px">${brl(t.tot)}</div>
+ <div class="row"><button class="s" onclick="qPdf(${q.id})">📄 PDF</button><a href="${wa(q.phone,qMsg(q))}" target="_blank" rel="noopener"><button class="s g">💬 WhatsApp</button></a>
+ ${q.status==='aprovado'?`<button class="s g" onclick="qAgendar(${q.id})">📅 Agendar</button>`:`<button class="s g" onclick="qStat(${q.id},'aprovado')">✔ Aprovar</button>`}
+ <button class="s g" onclick="editQ(${q.id})">✏️</button></div></div>`}).join('')||'<p class="mu">Nenhum orçamento ainda. Toque em “+ Novo” para criar o primeiro.</p>'}`;
+}
+function qStat(id,s){S.quotes.find(x=>x.id==id).status=s;save();render()}
+function qAgendar(id){const q=S.quotes.find(x=>x.id==id);presetC={name:q.name,phone:q.phone,addr:q.addr,valor:qTot(q).tot};tab='ag';render();editC()}
+function qMsg(q){const t=qTot(q);return `Olá, ${(q.name||'').split(' ')[0]}! Aqui é da Center Digitais 🔐\nSegue o resumo do seu orçamento Nº ${padN(q.num)}:\n\n${q.items.map(i=>'• '+i.d+' ('+i.q+' x '+brl(+i.p)+')').join('\n')}\n${t.dsc?'\nDesconto: '+brl(t.dsc):''}\n*Total: ${brl(t.tot)}*\nPagamento: ${q.pay||'a combinar'}\nValidade: até ${fd(qUntil(q))}\n\nFicamos à disposição!\nCNPJ: ${CNPJ}\n(79) 99195-2802`}
+function editQ(id){
+ const ex=S.quotes.find(x=>x.id==id);tmpQ=ex?JSON.parse(JSON.stringify(ex)):newQ();const q=tmpQ;
+ modal(`<b>${ex?'Editar orçamento Nº '+padN(ex.num):'Novo orçamento'}</b><br><br>
+ <label>Cliente</label><input id="qn" list="qcl" value="${esc(q.name)}" oninput="tmpQ.name=this.value" onchange="qPick()"><datalist id="qcl">${[...new Set(S.clients.map(c=>c.name))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <label>WhatsApp</label><input id="qp" type="tel" placeholder="(79) 9...." value="${esc(q.phone)}" oninput="tmpQ.phone=this.value">
+ <label>Endereço</label><input id="qa" value="${esc(q.addr)}" oninput="tmpQ.addr=this.value">
+ <label>Itens do orçamento</label><div id="qi"></div><datalist id="qds">${QDESC.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <button class="s g" onclick="tmpQ.items.push({d:'',q:1,p:''});qRI()">+ Adicionar item</button>
+ <label style="display:block;margin-top:12px">Serviços extras (toque para incluir no orçamento)</label><div class="xc">${EXTRAS.map((x,i)=>`<button class="xb" onclick="qAddX(${i})">+ ${esc(x)}</button>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><div style="flex:1"><label>Desconto</label><div class="row" style="flex-wrap:nowrap;gap:6px"><select style="width:78px" onchange="tmpQ.dt=this.value;qT()"><option ${q.dt==='R$'?'selected':''}>R$</option><option ${q.dt==='%'?'selected':''}>%</option></select><input type="number" step="0.01" inputmode="decimal" value="${esc(q.dv)}" oninput="tmpQ.dv=this.value;qT()"></div></div>
+ <div style="flex:1"><label>Validade (dias)</label><input type="number" value="${esc(q.val)}" oninput="tmpQ.val=this.value;qT()"></div></div>
+ <label>Forma de pagamento</label><input value="${esc(q.pay)}" oninput="tmpQ.pay=this.value">
+ <label>Observações (prazo de instalação, condições…)</label><textarea rows="3" oninput="tmpQ.obs=this.value">${esc(q.obs)}</textarea>
+ <label>Situação</label><select onchange="tmpQ.status=this.value">${[['pendente','Pendente'],['aprovado','Aprovado'],['recusado','Recusado']].map(o=>`<option value="${o[0]}" ${q.status===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
+ <div class="qtot" id="qt"></div>
+ <div class="row"><button onclick="qSave(1)">📄 Salvar e gerar PDF</button><button class="g" onclick="qSave(0)">Salvar</button><button class="g" onclick="close_()">Cancelar</button>${ex?`<button class="d" onclick="qDel(${ex.id})">Excluir</button>`:''}</div>`);
+ qRI();qT()}
+function qRI(){$('#qi').innerHTML=tmpQ.items.map((it,i)=>`<div class="lkb"><div class="row sp"><label>Item ${i+1}</label>${tmpQ.items.length>1?`<button class="s d" onclick="tmpQ.items.splice(${i},1);qRI();qT()">✕ Remover</button>`:''}</div>
+ <input list="qds" placeholder="Descrição (ex.: Fechadura Intelbras FR 101)" value="${esc(it.d)}" oninput="tmpQ.items[${i}].d=this.value" onchange="qAuto(${i})">
+ <div class="row" style="flex-wrap:nowrap;gap:8px"><div style="flex:1"><label>Qtd</label><input type="number" min="1" value="${esc(it.q)}" oninput="tmpQ.items[${i}].q=this.value;qT()"></div><div style="flex:2"><label>Valor unitário (R$)</label><input type="number" step="0.01" inputmode="decimal" value="${esc(it.p)}" oninput="tmpQ.items[${i}].p=this.value;qT()"></div></div></div>`).join('')}
+function qAddX(i){const n=EXTRAS[i],f=tmpQ.items.length===1&&!tmpQ.items[0].d&&!tmpQ.items[0].p;const it={d:n,q:1,p:S.prices[n]||''};if(f)tmpQ.items[0]=it;else tmpQ.items.push(it);qRI();qT();toast(n+' incluído')}
+function qAuto(i){const it=tmpQ.items[i];if(!it.p&&S.prices[it.d]){it.p=S.prices[it.d];qRI();qT()}}
+function qPick(){const c=S.clients.find(x=>x.name===tmpQ.name);if(!c)return;if(!tmpQ.phone){tmpQ.phone=c.phone||'';$('#qp').value=tmpQ.phone}if(!tmpQ.addr){tmpQ.addr=c.addr||'';$('#qa').value=tmpQ.addr}}
+function qT(){const t=qTot(tmpQ);$('#qt').innerHTML=`<div class="r"><span>Subtotal</span><span>${brl(t.sub)}</span></div>${t.dsc?`<div class="r"><span>Desconto</span><span>− ${brl(t.dsc)}</span></div>`:''}<div class="r big"><span>Total</span><span>${brl(t.tot)}</span></div><div class="r" style="opacity:.7;font-size:12px"><span>Válido até</span><span>${fd(qUntil(tmpQ))}</span></div>`}
+function qSave(go){
+ const q=tmpQ;q.items=q.items.filter(i=>(i.d||'').trim());
+ if(!q.name.trim()){toast('Informe o cliente');return}
+ if(!q.items.length){toast('Adicione ao menos um item');qRI();return}
+ q.items.forEach(i=>{i.d=i.d.trim();if(+i.p>0)S.prices[i.d]=+i.p});
+ const k=S.quotes.findIndex(x=>x.id==q.id);if(k>=0)S.quotes[k]=q;else{S.qn=(S.qn||0)+1;q.num=S.qn;S.quotes.push(q)}
+ save();close_();tab='or';render();if(go)qPdf(q.id)}
+function qDel(id){ask('Excluir este orçamento?',()=>{S.quotes=S.quotes.filter(x=>x.id!=id);save();close_();render()})}
+function mkQuote(J,q){
+ const doc=new J({unit:'mm',format:'a4'}),W=210,M=16,t=qTot(q);let y;
+ const head=()=>{doc.setFillColor(255,194,14);doc.rect(0,38,W,2.5,'F');try{doc.addImage(LOGO,'PNG',M,5,34.6,26,undefined,'FAST')}catch(e){doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('Center Digitais',M,16)}
+  doc.setTextColor(20,20,20);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(['Fechaduras digitais e automação','CNPJ '+CNPJ,'Aracaju/SE  |  (79) 99195-2802','@centerdigitais'],W-M,14,{align:'right'})};
+ const th=()=>{doc.setFillColor(20,20,20);doc.rect(M,y,W-2*M,9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('DESCRIÇÃO',M+3,y+6);doc.text('QTD',M+108,y+6,{align:'center'});doc.text('VALOR UNIT.',W-M-38,y+6,{align:'right'});doc.text('SUBTOTAL',W-M-3,y+6,{align:'right'});y+=9};
+ head();doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('ORÇAMENTO',M,53);
+ doc.setFontSize(10);doc.setFont('helvetica','normal');doc.setTextColor(90,90,90);doc.text(['Nº '+padN(q.num),'Emitido em '+fd(q.date),'Válido até '+fd(qUntil(q))],W-M,49,{align:'right'});
+ const cl=[['Cliente',q.name],['WhatsApp',q.phone],['Endereço',q.addr]].filter(r=>r[1]);y=64;
+ const ls=cl.map(r=>doc.splitTextToSize(String(r[1]),W-2*M-40));const bh=ls.reduce((s,l)=>s+l.length*5+2,0)+6;
+ doc.setFillColor(245,244,239);doc.roundedRect(M,y-5,W-2*M,bh,2,2,'F');doc.setFillColor(47,107,255);doc.rect(M,y-5,1.6,bh,'F');
+ doc.setFontSize(10.5);let yy=y+1;cl.forEach((r,i)=>{doc.setFont('helvetica','bold');doc.setTextColor(20,20,20);doc.text(r[0],M+6,yy);doc.setFont('helvetica','normal');doc.text(ls[i],M+32,yy);yy+=ls[i].length*5+2});
+ y=y-5+bh+8;th();
+ q.items.forEach((it,i)=>{const L=doc.splitTextToSize(it.d,88),h=Math.max(9,L.length*4.8+4.4);
+  if(y+h>262){doc.addPage();head();y=50;th()}
+  if(i%2===0){doc.setFillColor(250,249,245);doc.rect(M,y,W-2*M,h,'F')}
+  doc.setTextColor(20,20,20);doc.setFont('helvetica','normal');doc.setFontSize(10);const ty=y+6;
+  doc.text(L,M+3,ty);doc.text(String(+it.q||0),M+108,ty,{align:'center'});doc.text(brlP(+it.p||0),W-M-38,ty,{align:'right'});doc.text(brlP((+it.q||0)*(+it.p||0)),W-M-3,ty,{align:'right'});y+=h});
+ doc.setDrawColor(210,208,200);doc.line(M,y,W-M,y);y+=7;
+ if(y>236){doc.addPage();head();y=50}
+ doc.setFontSize(10.5);doc.setTextColor(60,60,60);doc.setFont('helvetica','normal');doc.text('Subtotal',W-M-62,y);doc.text(brlP(t.sub),W-M-3,y,{align:'right'});y+=6;
+ if(t.dsc){doc.text('Desconto'+(q.dt==='%'?' ('+(+q.dv)+'%)':''),W-M-62,y);doc.text('- '+brlP(t.dsc),W-M-3,y,{align:'right'});y+=6}
+ y+=1;doc.setFillColor(11,58,138);doc.roundedRect(W-M-80,y-5.5,80,12,2,2,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('TOTAL',W-M-76,y+2.4);doc.text(brlP(t.tot),W-M-4,y+2.4,{align:'right'});y+=16;
+ const cond=[['Pagamento',q.pay],['Validade','Esta proposta é válida até '+fd(qUntil(q))+'.'],['Observações',q.obs]].filter(r=>r[1]);
+ cond.forEach(r=>{const L=doc.splitTextToSize(String(r[1]),W-2*M-32);if(y+L.length*4.8>266){doc.addPage();head();y=50}doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(20,20,20);doc.text(r[0],M,y);doc.setFont('helvetica','normal');doc.setTextColor(60,60,60);doc.text(L,M+30,y);y+=L.length*4.8+3});
+ if(y>238){doc.addPage();head();y=50}
+ y+=16;doc.setDrawColor(20,20,20);doc.line(M,y,M+70,y);doc.line(W-M-70,y,W-M,y);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(20,20,20);doc.text('Center Digitais',M+35,y+5,{align:'center'});doc.text('CNPJ '+CNPJ,M+35,y+9.5,{align:'center'});doc.text('De acordo: '+q.name,W-M-35,y+5,{align:'center',maxWidth:68});
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(130,130,130);doc.text('Center Digitais  |  CNPJ '+CNPJ+'  |  Aracaju/SE  |  (79) 99195-2802  |  @centerdigitais  |  Página '+i+' de '+n,W/2,289,{align:'center'})}
+ return doc}
+function qPdf(id){const q=S.quotes.find(x=>x.id==id);if(!window.jspdf){toast('A biblioteca de PDF não carregou');return}
+ try{const doc=mkQuote(window.jspdf.jsPDF,q),nm=(q.name||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  saveFile({filename:'Orcamento-'+padN(q.num)+'-'+nm+'.pdf',data:doc.output('arraybuffer')}).then(()=>toast('PDF salvo')).catch(e=>{if(!e||e.code!=='declined')toast('Não foi possível salvar o PDF')})}catch(e){toast('Erro ao gerar o PDF')}}
+function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
+function ask(msg,fn){const o=document.createElement('div');o.className='modal';o.style.cssText='z-index:20;align-items:center';const s=document.createElement('div');s.className='sheet';s.style.cssText='max-width:340px;border-radius:20px;margin:16px';s.innerHTML='<p></p><div class="row"><button class="d" id="ay">Excluir</button><button class="g" id="an">Cancelar</button></div>';s.querySelector('p').textContent=msg;o.appendChild(s);document.body.appendChild(o);s.querySelector('#an').onclick=()=>o.remove();s.querySelector('#ay').onclick=()=>{o.remove();fn()}}
+function mkPdf(J,d){
+ const doc=new J({unit:'mm',format:'a4'}),W=210,M=18;let y;
+ doc.setFillColor(255,194,14);doc.rect(0,38,W,2.5,'F');
+ try{doc.addImage(LOGO,'PNG',M,5,34.6,26,undefined,'FAST')}catch(e){doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('Center Digitais',M,16)}
+ doc.setTextColor(20,20,20);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(['Fechaduras digitais e automação','CNPJ '+CNPJ,'Aracaju/SE  |  (79) 99195-2802','@centerdigitais'],W-M,14,{align:'right'});
+ doc.setTextColor(15,27,45);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(d.title,M,52);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(110,110,110);doc.text('Nº '+d.nr+'  |  Emitido em '+d.emit,M,58);
+ y=68;doc.setTextColor(15,27,45);doc.setFontSize(10.5);
+ d.rows.forEach(r=>{doc.setFont('helvetica','bold');doc.text(r[0],M,y);doc.setFont('helvetica','normal');const L=doc.splitTextToSize(String(r[1]||'-'),W-M*2-34);doc.text(L,M+34,y);y+=Math.max(6.5,L.length*5+1.5)});
+ y+=1;doc.setDrawColor(200,200,200);doc.line(M,y,W-M,y);y+=7;doc.setFontSize(9.5);
+ d.body.split('\n').forEach(p=>{if(!p.trim()){return}const L=doc.splitTextToSize(p,W-M*2);if(y+L.length*4.5>272){doc.addPage();y=20}doc.text(L,M,y);y+=L.length*4.5+2.6});
+ if(y>238){doc.addPage();y=24}
+ y+=22;doc.setDrawColor(15,27,45);doc.line(M,y,M+74,y);doc.line(W-M-74,y,W-M,y);
+ doc.setFontSize(9);doc.text('Center Digitais',M+37,y+5,{align:'center'});doc.text('CNPJ '+CNPJ,M+37,y+9.5,{align:'center'});doc.text('Cliente: '+d.cli,W-M-37,y+5,{align:'center'});
+ doc.setTextColor(110,110,110);doc.text('Aracaju/SE, '+d.emit,M,y+16);
+ return doc}
+const DEF={
+install:`1. OBJETO. A Center Digitais garante o serviço de instalação da fechadura digital {modelo} realizado para {cliente} em {data}, pelo prazo de {prazo} meses (até {ate}), contra defeitos de execução, como fixação, alinhamento e funcionamento do mecanismo instalado.
+2. GARANTIA LEGAL. Esta garantia contratual é complementar à garantia legal, que independe de termo escrito e não pode ser afastada por contrato (Lei nº 8.078/1990, Código de Defesa do Consumidor, arts. 24 e 50). O consumidor pode reclamar de vícios aparentes ou de fácil constatação do serviço em até 90 dias (art. 26, II), contados do término da execução; em caso de vício oculto, o prazo conta do momento em que o defeito ficar evidenciado (art. 26, § 3º).
+3. COMO ACIONAR. Entre em contato pelo WhatsApp (79) 99195-2802 ou pelo Instagram @centerdigitais, informando o defeito e apresentando este comprovante. Confirmado o vício, o serviço será reexecutado sem custo adicional (art. 20 do CDC).
+4. O QUE NÃO ESTÁ COBERTO. Danos por mau uso, quedas, impactos, líquidos e umidade excessiva, violação ou conserto por terceiros, arrombamento, alterações na porta após a instalação (empenamento, troca de porta ou de fechadura), desgaste natural e pilhas, por serem itens de consumo.
+5. ORIENTAÇÕES. O cliente declara ter recebido as instruções de uso e de troca das pilhas e ter conferido o funcionamento da fechadura no ato da instalação.`,
+product:`1. OBJETO. A Center Digitais concede garantia contratual de {prazo} meses (de {data} até {ate}) para o produto {modelo}, adquirido por {cliente}, contra defeitos de fabricação.
+2. GARANTIA LEGAL. A garantia contratual é complementar à legal (art. 50 do CDC - Lei nº 8.078/1990). A garantia legal independe de termo expresso e não pode ser afastada por contrato (art. 24). O prazo para reclamar de vício aparente ou de fácil constatação é de 90 dias para produto durável, contados da entrega (art. 26, II e § 1º); em vício oculto, conta-se do momento em que o defeito ficar evidenciado (art. 26, § 3º).
+3. VÍCIO DO PRODUTO. Apresentado o vício, o fornecedor tem 30 dias para saná-lo. Se não for sanado, o consumidor pode escolher entre a substituição do produto, a restituição do valor pago ou o abatimento proporcional do preço (art. 18, § 1º do CDC).
+4. COMO ACIONAR. Entre em contato pelo WhatsApp (79) 99195-2802 ou pelo Instagram @centerdigitais, informando o defeito e apresentando este comprovante e a nota fiscal ou o recibo da compra.
+5. O QUE NÃO ESTÁ COBERTO. Danos por mau uso, quedas, impactos, líquidos e umidade excessiva, oxidação, descargas elétricas, violação ou conserto por terceiros, uso de pilhas inadequadas ou vazadas e desgaste natural do acabamento. As pilhas não são cobertas.`,
+reserve:`1. OBJETO. A Center Digitais reservou para {cliente} a fechadura digital {modelo}, mantendo o equipamento separado em estoque por {prazo} dias, até {ate}.
+2. SINAL. {sinal}
+3. PRAZO E CANCELAMENTO. Encerrado o prazo sem a retirada ou a instalação, o equipamento retorna ao estoque para venda, salvo nova combinação entre as partes. Em caso de desistência, o tratamento do sinal segue o que foi combinado entre as partes no ato da reserva.
+4. DIREITO DE ARREPENDIMENTO. Nas contratações feitas fora do estabelecimento comercial (por telefone, internet ou em visita), o consumidor pode desistir em até 7 dias a contar da contratação ou do recebimento do produto, com devolução dos valores pagos (art. 49 do CDC - Lei nº 8.078/1990).
+5. PREÇO E CONDIÇÕES. O preço, a forma de pagamento e as demais condições da compra devem ser informados com clareza antes do fechamento do negócio (arts. 6º, III, e 31 do CDC).`};
+const TT={install:'GARANTIA DE INSTALAÇÃO',product:'GARANTIA DO PRODUTO',reserve:'COMPROVANTE DE RESERVA'};
+let curT='install',DL=null;window._tx={};
+const getTx=k=>(S.texts&&S.texts[k])||DEF[k];
+const fill=(t,v)=>t.replace(/\{(\w+)\}/g,(_,k)=>v[k]!=null?v[k]:'{'+k+'}');
+function recVals(c){
+ const r=curT==='reserve',st=r?today():(c.installDate||c.date||today());
+ const m=r?(+window._rv||7):(window._gm!=null&&window._gm!==''?+window._gm:((curT==='install'?c.wInst:c.wProd)??12));
+ const ate=r?addD(st,m):(m>0?addM(st,m):''),sn=+window._sn||0;
+ const v={cliente:c.name,modelo:c.model||'a fechadura digital contratada',prazo:String(m),ate:fd(ate),data:fd(st),sinal:sn?'Sinal pago: '+brl(sn)+'.':'Sem sinal pago até o momento.'};
+ const rows=[['Cliente',c.name],['Endereço',c.addr],['Modelo',c.model],['Data',fd(st)]];
+ if(r){rows.push(['Reserva até',fd(ate)]);if(sn)rows.push(['Sinal',brl(sn)])}else rows.push(m>0?['Validade',m+' meses (até '+fd(ate)+')']:['Garantia contratual','Não concedida (vale a garantia legal)']);
+ if(c.obs)rows.push(['Observações',c.obs]);
+ return{title:TT[curT],nr:String(c.id).slice(-6),emit:fd(today()),rows,body:fill(window._tx[curT]??getTx(curT),v),m,cli:c.name,kind:curT}}
+function recHtml(d){return `<img src="${LOGO}" alt="Center Digitais" style="height:64px;display:block"><div style="color:#555;font-size:12px;margin-top:4px">Fechaduras digitais · Aracaju/SE · (79) 99195-2802 · @centerdigitais<br>CNPJ ${CNPJ}</div><hr><b style="font-size:16px">${d.title}</b><div style="color:#555">Nº ${d.nr} · Emitido em ${d.emit}</div><hr><table>${d.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])||'—'}</td></tr>`).join('')}</table><hr><div style="font-size:12.5px">${d.body.split('\n').map(p=>p.trim()?`<p style="margin:0 0 6px">${esc(p)}</p>`:'').join('')}</div><div style="margin-top:30px;border-top:1px solid #111;width:60%;text-align:center;font-size:12px;padding-top:2px">Assinatura</div>`}
+function upd(id){const c=S.clients.find(x=>x.id==id),d=recVals(c);window._d=d;$('#rp').innerHTML=recHtml(d);
+ const t=d.title+' - Center Digitais\nCNPJ: '+CNPJ+'\n'+d.rows.map(r=>r[0]+': '+(r[1]||'-')).join('\n')+'\n\n'+d.body;window._txt=t;$('#rwa').href=wa(c.phone,t)}
+function saveTx(){S.texts=S.texts||{};S.texts[curT]=window._tx[curT]??getTx(curT);save();toast('Texto salvo como padrão')}
+function resetTx(id){delete window._tx[curT];if(S.texts)delete S.texts[curT];save();rec(id);toast('Texto padrão restaurado')}
+function saveFile(o){if(DL)return DL.save(o);
+ const mt=o.filename.endsWith('.pdf')?'application/pdf':'text/calendar',f=new File([o.data],o.filename,{type:mt});
+ return (navigator.canShare&&navigator.canShare({files:[f]})?navigator.share({files:[f],title:o.filename}).then(()=>({status:'saved'})):Promise.reject({code:'noshare'})).catch(e=>{if(e&&e.name==='AbortError')throw{code:'declined'};
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return{status:'saved'}})}
+function dlPdf(){const d=window._d;if(!window.jspdf){toast('A biblioteca de PDF não carregou');return}
+ try{const doc=mkPdf(window.jspdf.jsPDF,d),nm=(d.cli||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  saveFile({filename:{install:'Garantia-instalacao',product:'Garantia-produto',reserve:'Reserva'}[d.kind]+'-'+nm+'.pdf',data:doc.output('arraybuffer')}).then(()=>toast('PDF salvo')).catch(e=>{if(!e||e.code!=='declined')toast('Não foi possível salvar o PDF')})}catch(e){toast('Erro ao gerar o PDF')}}
+function copyTx(){const t=window._txt;try{navigator.clipboard.writeText(t).then(()=>toast('Texto copiado')).catch(()=>toast('Não foi possível copiar'))}catch(e){toast('Não foi possível copiar')}}
+function rec(id,t){
+ const c=S.clients.find(x=>x.id==id);if(t){curT=t;window._gm=null}
+ const d0=recVals(c),r=curT==='reserve',ed=window._tx[curT]??getTx(curT);
+ modal(`<div class="row no" style="margin-bottom:10px">${Object.keys(TT).map(k=>`<button class="s ${k==curT?'':'g'}" onclick="rec(${id},'${k}')">${{install:'Instalação',product:'Produto',reserve:'Reserva'}[k]}</button>`).join('')}</div>
+ ${r?`<div class="row no"><div style="flex:1"><label>Validade da reserva (dias)</label><input type="number" value="${d0.m}" oninput="window._rv=this.value;upd(${id})"></div><div style="flex:1"><label>Sinal (R$)</label><input type="number" step="0.01" inputmode="decimal" value="${window._sn||''}" oninput="window._sn=this.value;upd(${id})"></div></div>`:`<div class="no"><label>Prazo da garantia (meses)</label><input type="number" value="${d0.m}" oninput="window._gm=this.value;upd(${id})"></div>`}
+ <div class="no"><label>Texto do termo (editável). Os campos {cliente} {modelo} {prazo} {ate} {data} são preenchidos sozinhos.</label><textarea rows="9" oninput="window._tx[curT]=this.value;upd(${id})">${esc(ed)}</textarea>
+ <div class="row" style="margin-bottom:10px"><button class="s g" onclick="saveTx()">Salvar como padrão</button><button class="s g" onclick="resetTx(${id})">Restaurar padrão</button></div></div>
+ <div class="rec" id="rp"></div>
+ <div class="row no" style="margin-top:12px"><button onclick="dlPdf()">📄 Baixar PDF</button><a id="rwa" href="#" target="_blank" rel="noopener"><button class="g">💬 WhatsApp</button></a><button class="g" onclick="copyTx()">Copiar</button><button class="g" onclick="close_()">Fechar</button></div>
+ <p class="mu no">O PDF sai em A4 com o logo, os dados do cliente, o texto acima e campos de assinatura. Modelo de texto baseado no Código de Defesa do Consumidor; confira com seu contador ou advogado se quiser ajustar cláusulas.</p>`);
+ upd(id)}
+try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{DL=x}).catch(()=>{})}catch(e){}
+document.querySelector('.logo').src=LOGO;$('#dt').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!window.claude)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script></body></html>
