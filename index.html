@@ -81,6 +81,7 @@ details.dt{margin-top:18px}details.dt summary{cursor:pointer;font-weight:700;pad
 .qn{font-size:12px;color:var(--mu);font-weight:700}
 .xc{display:flex;flex-wrap:wrap;gap:6px}.xb{background:var(--card);color:var(--tx);box-shadow:none;border:1px solid var(--bd);padding:6px 12px;font-size:13px;border-radius:99px}.xb.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .fh{margin:16px 0 4px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}.sheet p{margin:3px 0}
+.cd.blk{background:repeating-linear-gradient(45deg,#ff7a1a26,#ff7a1a26 4px,transparent 4px,transparent 8px)}.cd.sel.blk{background:var(--ac)}.cd u.b{background:var(--wr)}.cd.sel u.b{background:#fff}
 @media print{body>*:not(#m){display:none!important}.modal{position:static;background:none;backdrop-filter:none}.sheet{max-height:none;padding:0}.no{display:none}}
 </style></head><body>
 <header><div class="hero"><img class="logo" alt="Center Digitais"><div><b>Gestão</b><p>Agenda e garantias</p></div><div class="st" id="dt"></div></div></header>
@@ -102,8 +103,8 @@ const lk=c=>c.locks&&c.locks.length?c.locks:(c.model?[c.model]:[]);
 S.stock.forEach(s=>{if(ren[s.model])s.model=ren[s.model]});
 S.clients.forEach(c=>{if(ren[c.model])c.model=ren[c.model];c.locks=(c.locks||(c.model?[c.model]:[])).map(m=>ren[m]||m)});
 MODELOS.forEach(m=>{if(!S.stock.some(s=>s.model===m))S.stock.push({id:Date.now()+(n++),model:m,qty:0,min:1})})})();
-let tab='db',filter='',per='mes';
-S.quotes=S.quotes||[];S.qn=S.qn||0;S.prices=S.prices||{};
+let tab='db',filter='',per='dia';
+S.quotes=S.quotes||[];S.qn=S.qn||0;S.prices=S.prices||{};S.blocks=S.blocks||[];
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Sem espaço para salvar (fotos muito grandes?)')}}
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):'—';
@@ -125,6 +126,22 @@ function render(){
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],DSEM=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const fdl=d=>{const x=new Date(d+'T12:00');return DSEM[x.getDay()]+', '+x.getDate()+' de '+MESES[x.getMonth()]+' de '+x.getFullYear()};
 let calY=new Date().getFullYear(),calM=new Date().getMonth(),selD=null,presetD=null,presetC=null;
+const tmin=t=>{const a=(t||'00:00').split(':');return (+a[0])*60+(+a[1])};
+const blocksOn=d=>(S.blocks||[]).filter(b=>b.from<=d&&d<=b.to);
+function blkHit(date,time,dur){dur=dur||120;const s=tmin(time);return blocksOn(date).filter(b=>b.all||(s<tmin(b.end)&&s+dur>tmin(b.start)))}
+const blkHtml=(b,del)=>`<div class="card row sp" style="border-left:4px solid var(--wr)"><div><b>🚫 Bloqueado</b><div class="mu">${b.all?'Dia inteiro':b.start+' às '+b.end}${b.from!==b.to?' · de '+fd(b.from)+' a '+fd(b.to):''}${b.note?' · '+esc(b.note):''}</div></div>${del?`<button class="s d" onclick="delB(${b.id})">Remover</button>`:''}</div>`;
+function editB(){const d=selD||today();
+ modal(`<b>🚫 Bloquear agenda</b><div class="mu">Marca dias ou horários em que você não atende. Se tentar agendar nesse período, o app avisa.</div><br>
+ <div class="row"><div style="flex:1"><label>De (data)</label><input id="bf" type="date" value="${d}"></div><div style="flex:1"><label>Até (opcional)</label><input id="bt" type="date"></div></div>
+ <label class="row" style="color:var(--tx);font-size:14px;margin:4px 0"><input id="ba" type="checkbox" checked style="width:auto;margin:0" onchange="$('#bh').style.display=this.checked?'none':'flex'"> Dia inteiro</label>
+ <div id="bh" class="row" style="display:none;margin-top:6px"><div style="flex:1"><label>Das</label><input id="bs" type="time" value="12:00"></div><div style="flex:1"><label>Às</label><input id="be" type="time" value="14:00"></div></div>
+ <label>Motivo (opcional)</label><input id="bn" placeholder="Ex.: consulta, viagem, folga">
+ <div class="row"><button onclick="saveB()">Bloquear</button><button class="g" onclick="close_()">Cancelar</button></div>`)}
+function saveB(){const f=$('#bf').value;if(!f){toast('Informe a data');return}let t=$('#bt').value||f;if(t<f)t=f;const all=$('#ba').checked,s=$('#bs').value,e=$('#be').value;
+ if(!all&&(!s||!e||tmin(e)<=tmin(s))){toast('O horário final deve ser depois do inicial');return}
+ S.blocks.push({id:Date.now(),from:f,to:t,all,start:s,end:e,note:$('#bn').value.trim()});save();selD=f;const x=new Date(f+'T12:00');calY=x.getFullYear();calM=x.getMonth();close_();render();toast('Agenda bloqueada')}
+function delB(id){ask('Remover este bloqueio?',()=>{S.blocks=S.blocks.filter(b=>b.id!=id);save();render()},'Remover')}
+function nextSlot(){const sl=['09:00','14:00','16:00'];let d=addD(today(),1);for(let i=0;i<90;i++){for(const t of sl){if(!blkHit(d,t).length&&!S.clients.some(c=>c.status!=='feito'&&c.date===d&&c.time===t))return[d,t]}d=addD(d,1)}return[addD(today(),1),'09:00']}
 function calGo(n){calM+=n;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}render()}
 function calToday(){const x=new Date(today()+'T12:00');calY=x.getFullYear();calM=x.getMonth();selD=today();render()}
 function vAg(){
@@ -133,16 +150,17 @@ function vAg(){
  S.clients.forEach(c=>{if(c.date)(by[c.date]=by[c.date]||[]).push(c)});
  let cells='';for(let i=0;i<off;i++)cells+='<i></i>';
  for(let d=1;d<=dim;d++){const ds=calY+'-'+String(calM+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),l=by[ds]||[],pn=l.filter(c=>c.status!=='feito').length,fn=l.length-pn;
-  cells+=`<button class="cd ${ds===today()?'tod':''} ${ds===selD?'sel':''}" onclick="selD='${ds}';render()"><span>${d}</span><em>${pn?'<u></u>':''}${fn?'<u class="f"></u>':''}</em></button>`}
+  const bk=blocksOn(ds),bf=bk.some(b=>b.all);cells+=`<button class="cd ${ds===today()?'tod':''} ${ds===selD?'sel':''} ${bf?'blk':''}" onclick="selD='${ds}';render()"><span>${d}</span><em>${pn?'<u></u>':''}${fn?'<u class="f"></u>':''}${bk.length?'<u class="b"></u>':''}</em></button>`}
  const dayL=(by[selD]||[]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
  const up=S.clients.filter(c=>c.status!=='feito').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  const dn=S.clients.filter(c=>c.status==='feito').sort((a,b)=>(b.installDate||'').localeCompare(a.installDate||''));
  return `<div class="cal"><div class="cn"><button class="s g" onclick="calGo(-1)">‹</button><h3>${MESES[calM]} de ${calY}</h3><button class="s g" onclick="calGo(1)">›</button></div>
  <div class="wd">${['D','S','T','Q','Q','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="gr">${cells}</div>
- <div class="row sp" style="margin-top:8px"><span class="mu"><span style="color:var(--ac)">●</span> agendado &nbsp;<span style="color:var(--ok)">●</span> concluído</span><button class="s g" onclick="calToday()">Hoje</button></div></div>
+ <div class="row sp" style="margin-top:8px"><span class="mu"><span style="color:var(--ac)">●</span> agendado &nbsp;<span style="color:var(--ok)">●</span> concluído &nbsp;<span style="color:var(--wr)">●</span> bloqueado</span><button class="s g" onclick="calToday()">Hoje</button></div></div>
  <div class="dayh">${fdl(selD)}</div>
+ ${blocksOn(selD).map(b=>blkHtml(b,1)).join('')}
  ${dayL.map(card).join('')||'<p class="mu">Nenhum serviço neste dia.</p>'}
- <button style="margin-top:6px" onclick="presetD=selD;editC()">+ Agendar neste dia</button>
+ <div class="row" style="margin-top:6px"><button onclick="presetD=selD;editC()">+ Agendar neste dia</button><button class="g" onclick="editB()">🚫 Bloquear</button></div>
  <div class="sec"><b>Próximos agendamentos (${up.length})</b></div>${up.map(card).join('')||'<p class="mu">Nenhum serviço agendado.</p>'}
  <div class="sec"><b>✅ Concluídos (${dn.length})</b></div>${dn.map(card).join('')||'<p class="mu">Nenhum serviço concluído ainda.</p>'}`;
 }
@@ -206,7 +224,7 @@ function vDb(){
  ${T('✅',pd.length,'Serviços concluídos',PER[per],'ag')}
  ${T('⏳',ag.length,'Serviços pendentes',atr?atr+' em atraso':'','ag')}
  </div>
- <div class="sec"><b>📅 Hoje (${hoje.length})</b></div>${hoje.map(card).join('')||'<p class="mu">Sem agendamentos para hoje.</p>'}
+ <div class="sec"><b>📅 Hoje (${hoje.length})</b></div>${blocksOn(t).map(b=>blkHtml(b)).join('')}${hoje.map(card).join('')||'<p class="mu">Sem agendamentos para hoje.</p>'}
  <div class="sec"><b>🚚 Próximas instalações</b></div>${prox.slice(0,3).map(card).join('')||'<p class="mu">Nenhuma instalação futura agendada.</p>'}
  <details class="dt"><summary>📞 Pós-venda, lembretes e garantias${pvl.length+exp.length?' ('+(pvl.length+exp.length)+')':''}</summary><div class="sec"><b>📞 Pós-venda e lembretes</b></div>${pvl.map(x=>`<div class="card row sp"><div><b>${esc(x.c.name)}</b><div class="mu">${x.k==='pos'?'📞 Pós-venda':'🔋 Trocar pilhas'} · ${fd(x.due)}</div></div><div class="row"><a href="${wa(x.c.phone,x.k==='pos'?msgPos(x.c):msgPilha(x.c))}" target="_blank" rel="noopener" onclick="pv(${x.c.id},'${x.k}')"><button class="s">💬</button></a><button class="s g" onclick="pv(${x.c.id},'${x.k}')">✔ Feito</button></div></div>`).join('')||'<p class="mu">Nada pendente 🎉</p>'}
  <div class="sec"><b>⚠️ Garantias a vencer</b></div>${exp.map(x=>`<div class="card row sp"><div><b>${esc(x.c.name)}</b><div class="mu">${x.n} · vence ${fd(x.e)}</div></div><span class="tag wr">${Math.round((new Date(x.e+'T12:00')-new Date(t+'T12:00'))/864e5)} dias</span></div>`).join('')||'<p class="mu">Nenhuma garantia vencendo nos próximos 30 dias.</p>'}</details>`;
@@ -262,6 +280,8 @@ function pic(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.o
 function saveC(id){
  const n=$('#fn').value.trim();if(!n){toast('Informe o nome');return}
  const P=tmpLocks.map((m,i)=>({m,n:(tmpNames[i]||'').trim()})).filter(x=>x.m||x.n);const d={name:n,phone:$('#fp').value,addr:$('#fa').value,locks:P.map(x=>x.m),lockNames:P.map(x=>x.n),model:P.map(x=>x.n&&x.m?x.n+' ('+x.m+')':x.n||x.m).join(', '),date:$('#fd').value,time:$('#ft').value,obs:$('#fo').value,photo:tmpPhoto,extras:[...tmpExtras],valor:+$('#fv').value||0};
+ const ex0=id&&S.clients.find(x=>x.id==id),bh=(ex0&&ex0.status==='feito')?[]:blkHit(d.date,d.time);
+ if(bh.length&&!saveC._ok){ask('Esse horário está bloqueado'+(bh[0].note?' ('+bh[0].note+')':'')+'. Agendar mesmo assim?',()=>{saveC._ok=true;try{saveC(id)}finally{saveC._ok=false}},'Agendar mesmo assim');return}
  let nid=id;if(id)Object.assign(S.clients.find(x=>x.id==id),d);else{nid=Date.now();S.clients.push({id:nid,status:'agendado',...d})}
  if(d.date){selD=d.date;const xd=new Date(d.date+'T12:00');calY=xd.getFullYear();calM=xd.getMonth()}
  save();close_();render();if(!id)conf(nid);
@@ -316,11 +336,19 @@ function vOr(){
  <div class="mu">${q.items.length} item(ns) · válido até ${fd(qUntil(q))}</div>
  <div style="font-size:22px;font-weight:800;margin:4px 0 8px">${brl(t.tot)}</div>
  <div class="row"><button class="s" onclick="qPdf(${q.id})">📄 PDF</button><a href="${wa(q.phone,qMsg(q))}" target="_blank" rel="noopener"><button class="s g">💬 WhatsApp</button></a>
- ${q.status==='aprovado'?`<button class="s g" onclick="qAgendar(${q.id})">📅 Agendar</button>`:`<button class="s g" onclick="qStat(${q.id},'aprovado')">✔ Aprovar</button>`}
+ ${q.status==='aprovado'?`<button class="s g" onclick="qAgendar(${q.id})">${q.agendId&&S.clients.some(c=>c.id==q.agendId)?'📅 Ver na agenda':'📅 Agendar'}</button>`:`<button class="s g" onclick="qStat(${q.id},'aprovado')">✔ Aprovar</button>`}
  <button class="s g" onclick="editQ(${q.id})">✏️</button></div></div>`}).join('')||'<p class="mu">Nenhum orçamento ainda. Toque em “+ Novo” para criar o primeiro.</p>'}`;
 }
 function qStat(id,s){S.quotes.find(x=>x.id==id).status=s;save();render()}
-function qAgendar(id){const q=S.quotes.find(x=>x.id==id);presetC={name:q.name,phone:q.phone,addr:q.addr,valor:qTot(q).tot};tab='ag';render();editC()}
+function qAgendar(id){
+ const q=S.quotes.find(x=>x.id==id),old=q.agendId&&S.clients.find(c=>c.id==q.agendId);
+ if(old){selD=old.date;const x=new Date(old.date+'T12:00');calY=x.getFullYear();calM=x.getMonth();tab='ag';render();return}
+ const locks=[],names=[],ex=[];
+ q.items.forEach(i=>{const d=(i.d||'').trim(),n=Math.max(1,+i.q||1);if(EXTRAS.includes(d)){if(!ex.includes(d))ex.push(d);return}
+  const m=d.match(/^Fechadura\s+(.+)$/i);if(m){for(let k=0;k<n;k++){if(MODELOS.includes(m[1])){locks.push(m[1]);names.push('')}else{locks.push('');names.push(m[1])}}}});
+ const sl=nextSlot(),c={id:Date.now(),status:'agendado',name:q.name,phone:q.phone,addr:q.addr,locks,lockNames:names,model:locks.map((m,i)=>names[i]&&m?names[i]+' ('+m+')':names[i]||m).join(', '),extras:ex,date:sl[0],time:sl[1],obs:'Orçamento Nº '+padN(q.num),photo:'',valor:qTot(q).tot};
+ S.clients.push(c);q.agendId=c.id;q.status='aprovado';save();selD=c.date;const x=new Date(c.date+'T12:00');calY=x.getFullYear();calM=x.getMonth();tab='ag';render();
+ toast('Agendado para '+fd(c.date)+' às '+c.time+'. Toque em ✏️ para ajustar data e hora')}
 function qMsg(q){const t=qTot(q);return `Olá, ${(q.name||'').split(' ')[0]}! Aqui é da Center Digitais 🔐\nSegue o resumo do seu orçamento Nº ${padN(q.num)}:\n\n${q.items.map(i=>'• '+i.d+' ('+i.q+' x '+brl(+i.p)+')').join('\n')}\n${t.dsc?'\nDesconto: '+brl(t.dsc):''}\n*Total: ${brl(t.tot)}*\nPagamento: ${q.pay||'a combinar'}\nValidade: até ${fd(qUntil(q))}\n\nFicamos à disposição!\nCNPJ: ${CNPJ}\n(79) 99195-2802`}
 function editQ(id){
  const ex=S.quotes.find(x=>x.id==id);tmpQ=ex?JSON.parse(JSON.stringify(ex)):newQ();const q=tmpQ;
@@ -386,7 +414,7 @@ function qPdf(id){const q=S.quotes.find(x=>x.id==id);if(!window.jspdf){toast('A 
  try{const doc=mkQuote(window.jspdf.jsPDF,q),nm=(q.name||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
   saveFile({filename:'Orcamento-'+padN(q.num)+'-'+nm+'.pdf',data:doc.output('arraybuffer')}).then(()=>toast('PDF salvo')).catch(e=>{if(!e||e.code!=='declined')toast('Não foi possível salvar o PDF')})}catch(e){toast('Erro ao gerar o PDF')}}
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2400)}
-function ask(msg,fn){const o=document.createElement('div');o.className='modal';o.style.cssText='z-index:20;align-items:center';const s=document.createElement('div');s.className='sheet';s.style.cssText='max-width:340px;border-radius:20px;margin:16px';s.innerHTML='<p></p><div class="row"><button class="d" id="ay">Excluir</button><button class="g" id="an">Cancelar</button></div>';s.querySelector('p').textContent=msg;o.appendChild(s);document.body.appendChild(o);s.querySelector('#an').onclick=()=>o.remove();s.querySelector('#ay').onclick=()=>{o.remove();fn()}}
+function ask(msg,fn,lb){const o=document.createElement('div');o.className='modal';o.style.cssText='z-index:20;align-items:center';const s=document.createElement('div');s.className='sheet';s.style.cssText='max-width:340px;border-radius:20px;margin:16px';s.innerHTML='<p></p><div class="row"><button class="d" id="ay">Excluir</button><button class="g" id="an">Cancelar</button></div>';s.querySelector('p').textContent=msg;if(lb)s.querySelector('#ay').textContent=lb;o.appendChild(s);document.body.appendChild(o);s.querySelector('#an').onclick=()=>o.remove();s.querySelector('#ay').onclick=()=>{o.remove();fn()}}
 function mkPdf(J,d){
  const doc=new J({unit:'mm',format:'a4'}),W=210,M=18;let y;
  doc.setFillColor(255,194,14);doc.rect(0,38,W,2.5,'F');
