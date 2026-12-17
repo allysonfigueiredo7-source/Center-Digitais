@@ -166,10 +166,12 @@ function vAg(){
 }
 function togUp(h){window._upO=!window._upO;const l=document.getElementById('upl');l.style.display=window._upO?'block':'none';h.querySelector('.car').style.transform='rotate('+(window._upO?180:0)+'deg)'}
 function extra(c){const b=bat(c);return `<div class="mu" style="margin-top:6px">✅ ${fd(c.installDate)}${c.valor?' · '+brl(c.valor):''}<br>🛡 Instalação ${wEnd(c,'wInst')?'até '+fd(wEnd(c,'wInst')):'sem garantia'} · Produto ${wEnd(c,'wProd')?'até '+fd(wEnd(c,'wProd')):'sem garantia'}${b?`<br>🔋 Trocar pilhas em ${fd(b)}${c.remindedAt?' (avisado)':''}`:''}</div>`}
+const ORIG={cliente:'Produto do cliente',center:'Produto Center Digitais'};
+const origOpts=v=>Object.keys(ORIG).map(k=>`<option value="${k}" ${(v||'center')==k?'selected':''}>${ORIG[k]}</option>`).join('');
 function card(c){
  const tg=c.status==='feito'?'<span class="tag ok">Instalado</span>':`<span class="tag ac">${fd(c.date)} ${esc(c.time)}</span>`;
  return `<div class="card cc ${c.status==='feito'?'fin':''}"><div class="ct"><div class="av">${esc(c.name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><div><b>${esc(c.name)}</b></div>${tg}</div>
- <div class="mu">📍 ${esc(c.addr)||'sem endereço'}<br>🔑 ${esc(c.model)||'modelo não informado'}${c.phone?'<br>📱 '+esc(c.phone):''}${c.extras&&c.extras.length?'<br>➕ '+esc(c.extras.join(', ')):''}</div>${c.status==='feito'?extra(c):''}
+ <div class="mu">📍 ${esc(c.addr)||'sem endereço'}<br>🔑 ${esc(c.model)||'modelo não informado'}<br>📦 ${ORIG[c.origem||'center']}${c.phone?'<br>📱 '+esc(c.phone):''}${c.extras&&c.extras.length?'<br>➕ '+esc(c.extras.join(', ')):''}</div>${c.status==='feito'?extra(c):''}
  ${c.photo?`<img class="ph" src="${c.photo}">`:''}${c.photoDone?`<img class="ph" src="${c.photoDone}">`:''}
  <div class="row" style="margin-top:8px">
  ${c.status!=='feito'?`<button class="s" onclick="concDlg(${c.id})">✔ Concluir</button><button class="s g" onclick="conf(${c.id})">📨 Confirmar</button>`:`<button class="s g" onclick="concDlg(${c.id},1)">⚙ Conclusão</button>${bat(c)?`<a href="${wa(c.phone,msgPilha(c))}" target="_blank" rel="noopener" onclick="mark(${c.id})"><button class="s">🔋 Avisar pilhas</button></a>`:''}`}
@@ -264,6 +266,7 @@ function editC(id){const pd=presetD;presetD=null;
  <label>WhatsApp</label><input id="fp" type="tel" placeholder="(79) 9...." value="${esc(c.phone)}">
  <label>Endereço</label><input id="fa" value="${esc(c.addr)}">
  <label>Fechaduras</label><div id="lks"></div><button class="s g" onclick="tmpLocks.push('');tmpNames.push('');renderLks()">+ Adicionar outra fechadura</button><div style="height:10px"></div>
+ <label>Origem do produto</label><select id="for">${origOpts(c.origem)}</select>
  <label>Serviços extras</label><div class="xc" id="xc"></div><div class="row" style="flex-wrap:nowrap;gap:6px;margin:6px 0 10px"><input id="xo" placeholder="Outro serviço (ex.: tranca adicional)" style="margin:0"><button class="s g" style="white-space:nowrap" onclick="addXo()">+ Incluir</button></div>
  <div class="row"><div style="flex:1"><label>Data</label><input id="fd" type="date" value="${c.date||pd||today()}"></div><div style="flex:1"><label>Hora</label><input id="ft" type="time" value="${c.time||'09:00'}"></div></div>
  <label>Valor do serviço (R$)</label><input id="fv" type="number" step="0.01" inputmode="decimal" value="${c.valor||''}"><label>Foto da porta</label><input id="fph" type="file" accept="image/*" onchange="pic(this)"><img id="pv" class="ph" ${tmpPhoto?`src="${tmpPhoto}"`:'hidden'}><button id="rmp" class="s d" style="margin:6px 0 8px" onclick="rmPh()" ${tmpPhoto?'':'hidden'}>🗑 Excluir foto</button>
@@ -281,7 +284,7 @@ function renderLks(){const dl=$('#lkn')||document.body.appendChild(Object.assign
 function pic(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,800/im.width),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);tmpPhoto=cv.toDataURL('image/jpeg',.6);const p=$('#pv');p.src=tmpPhoto;p.hidden=false;$('#rmp').hidden=false};im.src=r.result};r.readAsDataURL(f)}
 function saveC(id){
  const n=$('#fn').value.trim();if(!n){toast('Informe o nome');return}
- const P=tmpLocks.map((m,i)=>({m,n:(tmpNames[i]||'').trim()})).filter(x=>x.m||x.n);const d={name:n,phone:$('#fp').value,addr:$('#fa').value,locks:P.map(x=>x.m),lockNames:P.map(x=>x.n),model:P.map(x=>x.n&&x.m?x.n+' ('+x.m+')':x.n||x.m).join(', '),date:$('#fd').value,time:$('#ft').value,obs:$('#fo').value,photo:tmpPhoto,extras:[...tmpExtras],valor:+$('#fv').value||0};
+ const P=tmpLocks.map((m,i)=>({m,n:(tmpNames[i]||'').trim()})).filter(x=>x.m||x.n);const d={name:n,phone:$('#fp').value,addr:$('#fa').value,locks:P.map(x=>x.m),lockNames:P.map(x=>x.n),model:P.map(x=>x.n&&x.m?x.n+' ('+x.m+')':x.n||x.m).join(', '),date:$('#fd').value,time:$('#ft').value,obs:$('#fo').value,photo:tmpPhoto,extras:[...tmpExtras],origem:$('#for').value,valor:+$('#fv').value||0};
  const ex0=id&&S.clients.find(x=>x.id==id),bh=(ex0&&ex0.status==='feito')?[]:blkHit(d.date,d.time);
  if(bh.length&&!saveC._ok){ask('Esse horário está bloqueado'+(bh[0].note?' ('+bh[0].note+')':'')+'. Agendar mesmo assim?',()=>{saveC._ok=true;try{saveC(id)}finally{saveC._ok=false}},'Agendar mesmo assim');return}
  let nid=id;if(id)Object.assign(S.clients.find(x=>x.id==id),d);else{nid=Date.now();S.clients.push({id:nid,status:'agendado',...d})}
@@ -306,7 +309,7 @@ function gcal(c,hh){const t=evt(c,hh);let u='https://calendar.google.com/calenda
 function icsTx(c,hh){const t=evt(c,hh),bs=String.fromCharCode(92),x=s=>String(s||'').split(bs).join(bs+bs).split('\n').join(bs+'n').split(',').join(bs+',').split(';').join(bs+';'),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Center Digitais//Agenda//PT','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+c.id+'@centerdigitais','DTSTAMP:'+now,'DTSTART:'+t.s,'DTEND:'+t.e,'SUMMARY:'+x('Instalação de fechadura digital - Center Digitais'),'LOCATION:'+x(c.addr),'DESCRIPTION:'+x('Fechadura: '+(c.model||'-')+'\nContato: (79) 99195-2802'),'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:Instalação em 1 hora','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function cfMsg(c){const dia=new Date(c.date+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'});
- const b=[c.addr?'• Endereço: '+c.addr:'',c.model?'• Fechadura: '+c.model:'',c.extras&&c.extras.length?'• Extras: '+c.extras.join(', '):''].filter(Boolean).join('\n');
+ const b=[c.addr?'• Endereço: '+c.addr:'',c.model?'• Fechadura: '+c.model:'','• Produto: '+ORIG[c.origem||'center'],c.extras&&c.extras.length?'• Extras: '+c.extras.join(', '):''].filter(Boolean).join('\n');
  return `Center Digitais ⚡️\nOlá, ${(c.name||'').trim().split(/\s+/)[0]}!\nSeu agendamento está confirmado:\n📅 ${dia}, ${fd(c.date)} às ${c.time||'09:00'}\n${b?b+'\n':''}\nToque no link para salvar na sua agenda:\n${gcal(c,cfH)}\n\nCNPJ: ${CNPJ}\n(79) 99195-2802`}
 function cfHref(id){const c=S.clients.find(x=>x.id==id);$('#cwa').href=waTo(c.phone,$('#cmsg').value)}
 function cfUpd(id){const c=S.clients.find(x=>x.id==id);$('#cmsg').value=cfMsg(c);cfHref(id)}
@@ -325,7 +328,7 @@ function conf(id){const c=S.clients.find(x=>x.id==id);if(!c)return;
 const padN=n=>String(n).padStart(4,'0'),brlP=v=>brl(v).replace(/\u00a0/g,' ');
 const QDESC=[...MODELOS.map(m=>'Fechadura '+m),'Instalação de fechadura digital',...EXTRAS,'Mão de obra','Controle de acesso','Automação residencial'];
 let tmpQ=null;
-function newQ(){return{id:Date.now(),num:0,name:'',phone:'',addr:'',items:[{d:'',q:1,p:''}],dt:'R$',dv:'',val:7,pay:'À vista (PIX, dinheiro ou cartão) ou parcelado no cartão.',obs:'',status:'pendente',date:today()}}
+function newQ(){return{id:Date.now(),num:0,name:'',phone:'',addr:'',items:[{d:'',q:1,p:''}],dt:'R$',dv:'',val:7,pay:'À vista (PIX, dinheiro ou cartão) ou parcelado no cartão.',obs:'',status:'pendente',origem:'center',date:today()}}
 function qTot(q){const sub=q.items.reduce((s,i)=>s+(+i.q||0)*(+i.p||0),0),dv=+q.dv||0,dsc=q.dt==='%'?sub*Math.min(dv,100)/100:Math.min(dv,sub);return{sub,dsc,tot:Math.max(0,sub-dsc)}}
 const qUntil=q=>addD(q.date,+q.val||0);
 function vOr(){
@@ -348,16 +351,17 @@ function qAgendar(id){
  const locks=[],names=[],ex=[];
  q.items.forEach(i=>{const d=(i.d||'').trim(),n=Math.max(1,+i.q||1);if(EXTRAS.includes(d)){if(!ex.includes(d))ex.push(d);return}
   const m=d.match(/^Fechadura\s+(.+)$/i);if(m){for(let k=0;k<n;k++){if(MODELOS.includes(m[1])){locks.push(m[1]);names.push('')}else{locks.push('');names.push(m[1])}}}});
- const sl=nextSlot(),c={id:Date.now(),status:'agendado',name:q.name,phone:q.phone,addr:q.addr,locks,lockNames:names,model:locks.map((m,i)=>names[i]&&m?names[i]+' ('+m+')':names[i]||m).join(', '),extras:ex,date:sl[0],time:sl[1],obs:'Orçamento Nº '+padN(q.num),photo:'',valor:qTot(q).tot};
+ const sl=nextSlot(),c={id:Date.now(),status:'agendado',name:q.name,phone:q.phone,addr:q.addr,locks,lockNames:names,model:locks.map((m,i)=>names[i]&&m?names[i]+' ('+m+')':names[i]||m).join(', '),extras:ex,origem:q.origem||'center',date:sl[0],time:sl[1],obs:'Orçamento Nº '+padN(q.num),photo:'',valor:qTot(q).tot};
  S.clients.push(c);q.agendId=c.id;q.status='aprovado';save();selD=c.date;const x=new Date(c.date+'T12:00');calY=x.getFullYear();calM=x.getMonth();tab='ag';render();
  toast('Agendado para '+fd(c.date)+' às '+c.time+'. Toque em ✏️ para ajustar data e hora')}
-function qMsg(q){const t=qTot(q);return `Olá, ${(q.name||'').split(' ')[0]}! Aqui é da Center Digitais 🔐\nSegue o resumo do seu orçamento Nº ${padN(q.num)}:\n\n${q.items.map(i=>'• '+i.d+' ('+i.q+' x '+brl(+i.p)+')').join('\n')}\n${t.dsc?'\nDesconto: '+brl(t.dsc):''}\n*Total: ${brl(t.tot)}*\nPagamento: ${q.pay||'a combinar'}\nValidade: até ${fd(qUntil(q))}\n\nFicamos à disposição!\nCNPJ: ${CNPJ}\n(79) 99195-2802`}
+function qMsg(q){const t=qTot(q);return `Olá, ${(q.name||'').split(' ')[0]}! Aqui é da Center Digitais 🔐\nSegue o resumo do seu orçamento Nº ${padN(q.num)}:\n📦 ${ORIG[q.origem||'center']}\n\n${q.items.map(i=>'• '+i.d+' ('+i.q+' x '+brl(+i.p)+')').join('\n')}\n${t.dsc?'\nDesconto: '+brl(t.dsc):''}\n*Total: ${brl(t.tot)}*\nPagamento: ${q.pay||'a combinar'}\nValidade: até ${fd(qUntil(q))}\n\nFicamos à disposição!\nCNPJ: ${CNPJ}\n(79) 99195-2802`}
 function editQ(id){
  const ex=S.quotes.find(x=>x.id==id);tmpQ=ex?JSON.parse(JSON.stringify(ex)):newQ();const q=tmpQ;
  modal(`<b>${ex?'Editar orçamento Nº '+padN(ex.num):'Novo orçamento'}</b><br><br>
  <label>Cliente</label><input id="qn" list="qcl" value="${esc(q.name)}" oninput="tmpQ.name=this.value" onchange="qPick()"><datalist id="qcl">${[...new Set(S.clients.map(c=>c.name))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <label>WhatsApp</label><input id="qp" type="tel" placeholder="(79) 9...." value="${esc(q.phone)}" oninput="tmpQ.phone=this.value">
  <label>Endereço</label><input id="qa" value="${esc(q.addr)}" oninput="tmpQ.addr=this.value">
+ <label>Origem do produto</label><select onchange="tmpQ.origem=this.value">${origOpts(q.origem)}</select>
  <label>Itens do orçamento</label><div id="qi"></div><datalist id="qds">${QDESC.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <button class="s g" onclick="tmpQ.items.push({d:'',q:1,p:''});qRI()">+ Adicionar item</button>
  <label style="display:block;margin-top:12px">Serviços extras (toque para incluir no orçamento)</label><div class="xc">${EXTRAS.map((x,i)=>`<button class="xb" onclick="qAddX(${i})">+ ${esc(x)}</button>`).join('')}</div>
@@ -391,7 +395,7 @@ function mkQuote(J,q){
  const th=()=>{doc.setFillColor(20,20,20);doc.rect(M,y,W-2*M,9,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('DESCRIÇÃO',M+3,y+6);doc.text('QTD',M+108,y+6,{align:'center'});doc.text('VALOR UNIT.',W-M-38,y+6,{align:'right'});doc.text('SUBTOTAL',W-M-3,y+6,{align:'right'});y+=9};
  head();doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('ORÇAMENTO',M,53);
  doc.setFontSize(10);doc.setFont('helvetica','normal');doc.setTextColor(90,90,90);doc.text(['Nº '+padN(q.num),'Emitido em '+fd(q.date),'Válido até '+fd(qUntil(q))],W-M,49,{align:'right'});
- const cl=[['Cliente',q.name],['WhatsApp',q.phone],['Endereço',q.addr]].filter(r=>r[1]);y=64;
+ const cl=[['Cliente',q.name],['WhatsApp',q.phone],['Endereço',q.addr],['Produto',ORIG[q.origem||'center']]].filter(r=>r[1]);y=64;
  const ls=cl.map(r=>doc.splitTextToSize(String(r[1]),W-2*M-40));const bh=ls.reduce((s,l)=>s+l.length*5+2,0)+6;
  doc.setFillColor(245,244,239);doc.roundedRect(M,y-5,W-2*M,bh,2,2,'F');doc.setFillColor(47,107,255);doc.rect(M,y-5,1.6,bh,'F');
  doc.setFontSize(10.5);let yy=y+1;cl.forEach((r,i)=>{doc.setFont('helvetica','bold');doc.setTextColor(20,20,20);doc.text(r[0],M+6,yy);doc.setFont('helvetica','normal');doc.text(ls[i],M+32,yy);yy+=ls[i].length*5+2});
@@ -458,7 +462,7 @@ function recVals(c){
  const m=r?(+window._rv||7):(window._gm!=null&&window._gm!==''?+window._gm:((curT==='install'?c.wInst:c.wProd)??12));
  const ate=r?addD(st,m):(m>0?addM(st,m):''),sn=+window._sn||0;
  const v={cliente:c.name,modelo:c.model||'a fechadura digital contratada',prazo:String(m),ate:fd(ate),data:fd(st),sinal:sn?'Sinal pago: '+brl(sn)+'.':'Sem sinal pago até o momento.'};
- const rows=[['Cliente',c.name],...(c.doc&&c.doc.trim()?[['CPF / RG',c.doc.trim()]]:[]),['Endereço',c.addr],['Modelo',c.model],['Data',fd(st)]];
+ const rows=[['Cliente',c.name],...(c.doc&&c.doc.trim()?[['CPF / RG',c.doc.trim()]]:[]),['Endereço',c.addr],['Modelo',c.model],['Origem do produto',ORIG[c.origem||'center']],['Data',fd(st)]];
  if(r){rows.push(['Reserva até',fd(ate)]);if(sn)rows.push(['Sinal',brl(sn)])}else rows.push(m>0?['Validade',m+' meses (até '+fd(ate)+')']:['Garantia contratual','Não concedida (vale a garantia legal)']);
  if(c.obs)rows.push(['Observações',c.obs]);
  return{title:TT[curT],nr:String(c.id).slice(-6),emit:fd(today()),rows,body:fill(window._tx[curT]??getTx(curT),v),m,cli:c.name,kind:curT}}
