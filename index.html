@@ -161,7 +161,7 @@ function vAg(){
  ${blocksOn(selD).map(b=>blkHtml(b,1)).join('')}
  ${dayL.map(card).join('')||'<p class="mu">Nenhum serviço neste dia.</p>'}
  <div class="row" style="margin-top:6px"><button onclick="presetD=selD;editC()">+ Agendar neste dia</button><button class="g" onclick="editB()">🚫 Bloquear</button></div>
- <div class="sec"><b>Próximos agendamentos (${up.length})</b></div>${up.map(card).join('')||'<p class="mu">Nenhum serviço agendado.</p>'}
+ <details class="dt" style="margin-top:14px" ${window._upO?'open':''} ontoggle="window._upO=this.open"><summary>📅 Próximos agendamentos (${up.length})</summary>${up.map(card).join('')||'<p class="mu">Nenhum serviço agendado.</p>'}</details>
  <div class="sec"><b>✅ Concluídos (${dn.length})</b></div>${dn.map(card).join('')||'<p class="mu">Nenhum serviço concluído ainda.</p>'}`;
 }
 function extra(c){const b=bat(c);return `<div class="mu" style="margin-top:6px">✅ ${fd(c.installDate)}${c.valor?' · '+brl(c.valor):''}<br>🛡 Instalação ${wEnd(c,'wInst')?'até '+fd(wEnd(c,'wInst')):'sem garantia'} · Produto ${wEnd(c,'wProd')?'até '+fd(wEnd(c,'wProd')):'sem garantia'}${b?`<br>🔋 Trocar pilhas em ${fd(b)}${c.remindedAt?' (avisado)':''}`:''}</div>`}
